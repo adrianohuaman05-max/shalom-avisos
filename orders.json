@@ -561,7 +561,7 @@
     "cerrado": false,
     "demora_avisada": true,
     "registrado": "2026-09-05T02:32:04.084659+00:00",
-    "last_checked": "2026-11-28T19:31:24.840585+00:00"
+    "last_checked": "2026-11-28T20:01:36.369996+00:00"
   },
   {
     "orden": "94672142",
@@ -909,7 +909,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-09-24T16:31:25.947300+00:00",
-    "last_checked": "2026-11-28T19:31:24.840581+00:00"
+    "last_checked": "2026-11-28T20:01:36.369974+00:00"
   },
   {
     "orden": "97152392",
@@ -1851,15 +1851,15 @@
   {
     "orden": "105474404",
     "codigo": "7DHD",
-    "estado": "En tránsito",
+    "estado": "En destino",
     "fecha_envio": "26-11-2026",
-    "avisado": false,
+    "avisado": true,
     "registro_avisado": true,
     "en_portal": true,
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-11-26T15:05:52.399352+00:00",
-    "last_checked": "2026-11-28T19:31:24.840559+00:00"
+    "last_checked": "2026-11-28T20:01:35.714319+00:00"
   },
   {
     "orden": "105577287",
@@ -1871,7 +1871,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-11-27T01:00:53.869082+00:00",
-    "last_checked": "2026-11-28T19:31:24.770078+00:00"
+    "last_checked": "2026-11-28T20:01:35.698570+00:00"
   },
   {
     "orden": "105646692",
@@ -1883,6 +1883,6 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-11-27T22:01:01.201617+00:00",
-    "last_checked": "2026-11-28T19:31:24.840543+00:00"
+    "last_checked": "2026-11-28T20:01:35.714292+00:00"
   }
 ]
