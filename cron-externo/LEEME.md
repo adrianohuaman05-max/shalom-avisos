@@ -18,10 +18,22 @@ más intentos significan más entradas buenas.
 | Entradas buenas | ~4 | ~17 |
 | Retraso del aviso | ~6 h | ~1,5 h |
 
+### Y además: `/revisar` y los botones al instante
+
+El resto de minutos (no los :00 ni los :30) el Worker echa un vistazo a
+Telegram. Si ve un `/revisar` tuyo, o un toque en un botón de envío (✅, ⏰,
+caja), lanza la revisión en ese momento y te contesta enseguida ("Voy" o
+"Recibido"). Antes, un ✅ tocado entre corridas se quedaba cargando hasta media
+hora.
+
+El vistazo **no se queda con los mensajes** (getUpdates sin offset): quien los
+lee de verdad sigue siendo la corrida de GitHub.
+
 ## Coste
 
 Cero. El plan gratuito de Cloudflare Workers incluye 5 cron triggers y 100.000
-peticiones al día. Esto usa 1 trigger y ~48 peticiones diarias.
+peticiones al día. Esto usa 1 trigger y ~1.500 invocaciones diarias, casi todas
+de una sola petición a Telegram.
 
 ## Montaje
 
@@ -47,30 +59,47 @@ Nada más. Copia el token: solo se muestra una vez.
 4. **Edit code**, borra todo y pega el contenido de `worker.js`
 5. **Deploy**
 
-### 3. Guardar el token en el Worker
+### 3. Guardar los secrets en el Worker
 
-En el Worker → **Settings** → **Variables and Secrets** → **Add**
+En el Worker → **Settings** → **Variables and Secrets** → **Add**, tres veces,
+todos de Type **Secret**:
 
-- Type: **Secret**
-- Name: `GH_TOKEN`
-- Value: el token del paso 1
+| Name | Value |
+|---|---|
+| `GH_TOKEN` | el token del paso 1 |
+| `TELEGRAM_BOT_TOKEN` | el token del bot (en @BotFather → `/mybots` → el bot → **API Token**) |
+| `TELEGRAM_CHAT_ID` | tu id de Telegram (el de @userinfobot) |
 
-**Deploy** otra vez para que lo tome.
+Los dos de Telegram son los mismos que ya están en GitHub. Sin ellos el Worker
+solo hace el disparo de cada media hora.
+
+**Deploy** otra vez para que los tome.
 
 ### 4. Programar el disparo
 
 En el Worker → **Settings** → **Trigger Events** → **Add** → **Cron Trigger**
 
 ```
-*/30 * * * *
+* * * * *
 ```
 
-(cada 30 minutos)
+(cada minuto: el Worker decide solo cuándo toca la revisión de siempre y
+cuándo mirar Telegram). Si ya tenías `*/30 * * * *`, **cámbialo** por este; no
+dejes los dos, o a los :00 y :30 se dispararía dos veces.
 
 ### 5. Comprobar
 
-En el Worker, pestaña **Logs** → **Begin log stream**. En el próximo disparo
-debe aparecer `Revision disparada.`
+En el Worker, pestaña **Logs** → **Begin log stream**. A los :00 o :30 debe
+aparecer `Revision disparada.`
+
+Luego escribe `/revisar` al bot: en menos de un minuto contesta "Voy", sale
+`Revision disparada por Telegram #...` en los logs, y en GitHub → **Actions**
+aparece una corrida llamada **Pedido por Telegram #...**.
+
+> **Orden al actualizar:** primero sube el repo (el workflow tiene que aceptar
+> el campo `telegram`) y después pega el Worker nuevo. Si va al revés, el Worker
+> lo detecta y no dispara nada por Telegram hasta que el repo esté al día
+> (sale `sube primero el repo` en los logs).
 
 Y en GitHub → **Actions**, las corridas nuevas saldrán como
 **workflow_dispatch** en vez de **schedule**.

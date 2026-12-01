@@ -126,11 +126,17 @@ Guárdalo en el secret `GH_SECRETS_TOKEN`. Ojo: el permiso es **Secrets**, no
 
 Ninguno. Registras el envío en Shalom como siempre y el bot se entera solo.
 
-**Comandos del bot:**
+**Comandos del bot** (salen al escribir `/` en el chat):
+- `/revisar` — revisar ya, sin esperar a la media hora. Tarda 2-3 min y al
+  terminar el bot dice "Revisión terminada".
 - `/listar` — ver los pedidos en curso y su estado.
 - `/ayuda` — recordatorio de cómo funciona.
 
-Para forzar una revisión: **Actions → "Revisar pedidos Shalom" → Run workflow**.
+Los botones de los envíos (✅, ⏰, caja) también lanzan la revisión solos al
+tocarlos: ya no esperan a la siguiente media hora. Las dos cosas dependen del
+Worker de Cloudflare (`cron-externo/LEEME.md`).
+
+También se puede forzar desde la web: **Actions → "Revisar pedidos Shalom" → Run workflow**.
 Ahí hay una casilla **"sin avisos"** que sincroniza los estados sin escribirle a
 nadie — útil la primera vez, para fijar el punto de partida sin disparar avisos
 de pedidos que ya atendiste a mano.

@@ -284,6 +284,7 @@ def procesar_comandos(orders, state, espera=0):
     Ese lector único tiene que ser de verdad único: hasta el 14/11 el bot de
     ventas del celular usaba el MISMO bot de Telegram y se quedaba con los ✅.
     """
+    global _pidieron_revision
     revisar_cambio_de_bot(state)
     updates = tg.get_updates(offset=state.get("telegram_offset", 0), timeout=espera)
     for u in updates:
@@ -303,7 +304,11 @@ def procesar_comandos(orders, state, espera=0):
             continue
 
         texto = (msg.get("text") or "").strip().lower()
-        if texto.startswith("/listar") or texto == "listar":
+        if texto.startswith("/revisar") or texto == "revisar":
+            # El Worker ya contestó "Voy" y lanzó esta corrida: aquí solo se
+            # anota para avisar al terminar (ver cerrar_comandos).
+            _pidieron_revision = True
+        elif texto.startswith("/listar") or texto == "listar":
             pend = [o for o in orders if not o.get("cerrado")]
             if not pend:
                 tg.send_message("No tienes pedidos en curso. 🎉", chat_id=chat_id)
@@ -317,6 +322,47 @@ def procesar_comandos(orders, state, espera=0):
                 tg.send_message("\n".join(lineas), chat_id=chat_id)
         elif texto:
             tg.send_message(mensajes.AYUDA, chat_id=chat_id)
+
+
+_pidieron_revision = False   # llegó un /revisar en esta corrida
+
+# Lo que sale al escribir "/" en el chat. Subir la versión al cambiarlo:
+# solo se manda a Telegram cuando cambia, no en cada corrida.
+COMANDOS_TELEGRAM = [
+    ("revisar", "Revisar ahora: pedidos y botones pendientes (2-3 min)"),
+    ("listar", "Ver los pedidos en curso"),
+    ("ayuda", "Cómo funciona el bot"),
+]
+VERSION_COMANDOS = 1
+
+
+def cerrar_comandos(state):
+    """Al final de una corrida buena: da por leídos los mensajes atendidos,
+    publica el menú "/" si cambió y contesta al /revisar.
+
+    Lo de dar por leído importa por el Worker (cron-externo/worker.js): mira
+    getUpdates sin consumir y dispara una corrida si ve algo pendiente. Sin
+    este acuse, Telegram seguiría teniendo por pendiente lo que esta corrida
+    ya atendió (solo lo olvida en el siguiente getUpdates con offset, que
+    sería la corrida de dentro de media hora) y el Worker lanzaría otra para
+    nada.
+    """
+    global _pidieron_revision
+    if state.get("telegram_offset"):
+        tg.get_updates(offset=state["telegram_offset"], timeout=0)
+
+    if state.get("comandos_telegram") != VERSION_COMANDOS:
+        if tg.set_commands(COMANDOS_TELEGRAM):
+            state["comandos_telegram"] = VERSION_COMANDOS
+
+    if _pidieron_revision:
+        _pidieron_revision = False
+        espera = sum(1 for v in envios_shalom.memoria(state).values()
+                     if v.get("estado") == "propuesto")
+        tg.send_message(
+            "✅ <b>Revisión terminada.</b>"
+            + (f"\n\nHay {espera} envío(s) por Shalom esperando tu ✅ más arriba."
+               if espera else ""))
 
 
 DIAS_SIN_APARECER = 7       # una orden del bot que nunca se dejó en la agencia
@@ -576,6 +622,7 @@ def _revisar():
         renovar_sesion_si_toca(pro, state)
 
     registrar_resultado(state, ok=True)
+    cerrar_comandos(state)
     storage.save_orders(orders)
     storage.save_state(state)
     if sin_avisos:

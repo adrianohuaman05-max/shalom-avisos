@@ -121,6 +121,23 @@ def edit_buttons(message_id, teclado, chat_id=None):
         return None
 
 
+def set_commands(comandos):
+    """Publica el menú que sale al escribir "/": [(comando, descripción)].
+    Devuelve True si Telegram lo aceptó."""
+    if not TOKEN:
+        return False
+    try:
+        r = requests.post(
+            f"{API}/setMyCommands",
+            json={"commands": [{"command": c, "description": d} for c, d in comandos]},
+            timeout=30,
+        )
+        return bool(r.json().get("ok"))
+    except Exception as e:
+        print("Error set_commands:", type(e).__name__)
+        return False
+
+
 def answer_callback(callback_id, text=""):
     """Responde al toque (el aviso corto arriba de la pantalla).
 

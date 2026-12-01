@@ -101,5 +101,8 @@ AYUDA = (
     "Ya no hace falta que registres nada: leo tus envíos directamente de "
     "ShalomPRO. Apenas uno llegue a destino te mando aquí el mensaje y el link "
     "de WhatsApp listo para enviar. ✅\n\n"
-    "Comandos: /listar"
+    "Comandos:\n"
+    "/revisar — revisar ya, sin esperar a la media hora (tarda 2-3 min). "
+    "Los botones ✅ también lo hacen solos al tocarlos.\n"
+    "/listar — ver los pedidos en curso"
 )

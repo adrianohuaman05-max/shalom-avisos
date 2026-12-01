@@ -290,6 +290,38 @@ try:
 finally:
     revisar.tg.TOKEN = _token
 
+print("\n=== /revisar desde Telegram ===")
+_tg = (revisar.tg.get_updates, revisar.tg.send_message, revisar.tg.set_commands, revisar.tg.CHAT_ID)
+lecturas, mandados, menus = [], [], []
+pendientes_tg = []
+revisar.tg.CHAT_ID = "111"
+revisar.tg.get_updates = lambda offset=0, timeout=0: (lecturas.append(offset), pendientes_tg)[1]
+revisar.tg.send_message = lambda texto, **k: mandados.append(texto)
+revisar.tg.set_commands = lambda cmds: (menus.append(cmds), True)[1]
+try:
+    st = {"telegram_offset": 50, "telegram_bot": revisar.huella_bot(revisar.tg.TOKEN)}
+    pendientes_tg = [{"update_id": 50, "message": {"chat": {"id": 111}, "text": "/revisar"}}]
+    revisar.procesar_comandos([], st)
+    check("/revisar no contesta la ayuda (el Worker ya dijo 'Voy')", mandados, [])
+    check("y avanza el offset", st["telegram_offset"], 51)
+
+    pendientes_tg = []
+    st["envios"] = {"a": {"estado": "propuesto"}, "b": {"estado": "ok"}}
+    revisar.cerrar_comandos(st)
+    check("al terminar da por leído lo atendido (getUpdates con el offset nuevo)", lecturas[-1], 51)
+    check("contesta que terminó y cuántos esperan ✅",
+          ["Revisión terminada" in mandados[-1], "1 envío(s)" in mandados[-1]], [True, True])
+    check("publica el menú '/' con /revisar", [c for c, _ in menus[-1]][0], "revisar")
+    revisar.cerrar_comandos(st)
+    check("en la corrida siguiente no repite ni el 'terminó' ni el menú", (len(mandados), len(menus)), (1, 1))
+
+    pendientes_tg = [{"update_id": 51, "message": {"chat": {"id": 111}, "text": "/ayuda"}}]
+    revisar.procesar_comandos([], st)
+    check("/ayuda sigue mandando la ayuda, ya con /revisar", "/revisar" in mandados[-1], True)
+finally:
+    (revisar.tg.get_updates, revisar.tg.send_message, revisar.tg.set_commands, revisar.tg.CHAT_ID) = _tg
+    revisar._pidieron_revision = False
+
 print("\n=== Las horas caidas salen del cron de verdad ===")
 # Antes multiplicaba por 2 h cuando el cron sale cada 30 min: 23 fallos se
 # anunciaban como "46 horas" en vez de las ~12 reales.
