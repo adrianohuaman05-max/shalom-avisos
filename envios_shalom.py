@@ -276,21 +276,33 @@ def atender_boton(cb, state, ctx):
     local = mem.get(id_envio)
     responder = lambda t: ctx.tg.answer_callback(cb.get("id"), t)
 
+    def explicar(t):
+        """Un toque que no hizo nada. Telegram solo deja contestar un toque
+        reciente y la corrida suele llegar tarde (o el Worker ya lo contestó
+        con "Recibido"): sin el mensaje, el botón se quedaba cargando y no
+        se sabía por qué (2026-12-01)."""
+        r = responder(t)
+        if not (isinstance(r, dict) and r.get("ok")):
+            ctx.tg.send_message(f"ℹ️ {_e(t)}")
+
     if not local:
-        responder("Ese envío ya no está pendiente.")
+        explicar("Ese botón es de un envío que ya no tengo pendiente (de hace más "
+                 f"de {DIAS_QUE_SE_RECUERDA} días, o ya resuelto). Si sigue sin "
+                 "estar en Shalom, ponle fecha de hoy al pedido en el panel y te "
+                 "lo vuelvo a proponer.")
         return True
     estado = local.get("estado")
 
     if accion == "c" and len(datos) == 4 and datos[3] in CAJAS:
         if estado != "propuesto":
-            responder(_por_que_no(local))
+            explicar(_por_que_no(local))
             return True
         local["caja"] = datos[3]
         ctx.tg.edit_buttons(local.get("msg"), teclado(id_envio, datos[3], ctx))
         responder(f"Caja {NOMBRE_CAJA[datos[3]]}")
     elif accion == "ok":
         if estado not in ("propuesto", "programado"):
-            responder(_por_que_no(local))
+            explicar(_por_que_no(local))
             return True
         local["estado"] = "confirmado"
         local.pop("para", None)
@@ -299,7 +311,7 @@ def atender_boton(cb, state, ctx):
         print(f"[envío {id_envio}] confirmado con ✅.")
     elif accion == "m":
         if estado != "propuesto":
-            responder(_por_que_no(local))
+            explicar(_por_que_no(local))
             return True
         para = proxima_hora_programada(ctx)
         local["estado"] = "programado"
@@ -310,7 +322,7 @@ def atender_boton(cb, state, ctx):
         print(f"[envío {id_envio}] programado para {para.isoformat()}.")
     elif accion == "no":
         if estado not in ("propuesto", "programado"):
-            responder(_por_que_no(local))
+            explicar(_por_que_no(local))
             return True
         local["estado"] = "cancelado"
         ctx.tg.edit_buttons(local.get("msg"), [])
@@ -321,14 +333,14 @@ def atender_boton(cb, state, ctx):
         responder("Listo: hoy no se registra.")
     elif accion == "re":
         if estado != "incierto":
-            responder(_por_que_no(local))
+            explicar(_por_que_no(local))
             return True
         local["estado"] = "confirmado"
         local["forzar"] = True
         ctx.tg.edit_buttons(local.get("msg_incierto"), [])
         responder("Lo creo de nuevo…")
     else:
-        responder("No entendí ese botón.")
+        explicar("No entendí ese botón.")
     return True
 
 

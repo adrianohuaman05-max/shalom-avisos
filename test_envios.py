@@ -49,6 +49,7 @@ class TgFalso:
 
     def answer_callback(self, cid, text=""):
         self.respuestas.append(text)
+        return {"ok": not getattr(self, "toque_viejo", False)}
 
     def send_document(self, *a, **k):
         self.docs.append(a)
@@ -201,8 +202,17 @@ es.atender_boton(toque("env:ok:a1b2c3d4e5f6"), state, ctx)
 check("un segundo ✅ no hace nada más", (local["estado"], tg.respuestas[-1]), ("confirmado", "Ya lo estoy registrando."))
 es.atender_boton(toque("env:c:a1b2c3d4e5f6:s"), state, ctx)
 check("ya confirmado, la caja no cambia", local["caja"], "m")
-check("un botón de un envío olvidado avisa", (es.atender_boton(toque("env:ok:000000000000"), state, ctx), tg.respuestas[-1]),
-      (True, "Ese envío ya no está pendiente."))
+check("un botón de un envío olvidado avisa", (es.atender_boton(toque("env:ok:000000000000"), state, ctx),
+      "ya no tengo pendiente" in tg.respuestas[-1]), (True, True))
+antes = len(tg.mensajes)
+check("si el toque se contestó a tiempo, no manda además un mensaje", len(tg.mensajes), antes)
+tg.toque_viejo = True
+es.atender_boton(toque("env:ok:000000000000"), state, ctx)
+check("toque viejo (no se puede contestar): lo explica con un mensaje",
+      ["ya no tengo pendiente" in tg.mensajes[-1], "fecha de hoy" in tg.mensajes[-1]], [True, True])
+es.atender_boton(toque("env:ok:a1b2c3d4e5f6"), state, ctx)
+check("toque viejo en un envío ya en marcha: también lo dice", tg.mensajes[-1], "ℹ️ Ya lo estoy registrando.")
+tg.toque_viejo = False
 check("un botón que no es de envíos no se toca", es.atender_boton(toque("otra:cosa"), state, ctx), False)
 
 # ── crear ────────────────────────────────────────────────────────────
