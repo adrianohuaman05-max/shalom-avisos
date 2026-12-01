@@ -2,15 +2,8 @@
   "telegram_offset": 841229850,
   "fallos_seguidos": 0,
   "ultimo_fallo_avisado": "2026-11-19T05:01:26.229114+00:00",
-  "ultima_renovacion_sesion": "2026-12-01T04:31:06.538611+00:00",
+  "ultima_renovacion_sesion": "2026-12-01T05:00:59.714500+00:00",
   "envios": {
-    "ba0e9a79f5aa": {
-      "estado": "ok",
-      "fecha": "2026-11-23",
-      "caja": "s",
-      "msg": 536,
-      "orden": "105145044"
-    },
     "b1f5e1433671": {
       "estado": "ok",
       "fecha": "2026-11-24",
