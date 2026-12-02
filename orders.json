@@ -561,7 +561,7 @@
     "cerrado": false,
     "demora_avisada": true,
     "registrado": "2026-09-05T02:32:04.084659+00:00",
-    "last_checked": "2026-12-02T16:31:30.131922+00:00"
+    "last_checked": "2026-12-02T17:01:31.669212+00:00"
   },
   {
     "orden": "94672142",
@@ -909,7 +909,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-09-24T16:31:25.947300+00:00",
-    "last_checked": "2026-12-02T16:31:30.131914+00:00"
+    "last_checked": "2026-12-02T17:01:31.669206+00:00"
   },
   {
     "orden": "97152392",
@@ -1895,7 +1895,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-11-28T22:01:23.844759+00:00",
-    "last_checked": "2026-12-02T16:31:30.131904+00:00"
+    "last_checked": "2026-12-02T17:01:31.669194+00:00"
   },
   {
     "orden": "106113756",
@@ -1908,7 +1908,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-01T13:31:59.620449+00:00",
-    "last_checked": "2026-12-02T16:31:30.131877+00:00"
+    "last_checked": "2026-12-02T17:01:31.669129+00:00"
   },
   {
     "orden": "106116578",
@@ -1921,7 +1921,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-01T14:07:25.329892+00:00",
-    "last_checked": "2026-12-02T16:31:30.131798+00:00"
+    "last_checked": "2026-12-02T17:01:31.624905+00:00"
   },
   {
     "orden": "106126852",
@@ -1934,19 +1934,19 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-01T15:31:50.297997+00:00",
-    "last_checked": "2026-12-02T16:31:30.131846+00:00"
+    "last_checked": "2026-12-02T17:01:31.669080+00:00"
   },
   {
     "orden": "106249656",
     "codigo": "WJCT",
-    "estado": "En tránsito",
+    "estado": "En destino",
     "fecha_envio": "01-12-2026",
-    "avisado": false,
+    "avisado": true,
     "registro_avisado": true,
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-02T01:01:09.692928+00:00",
-    "last_checked": "2026-12-02T16:31:30.118076+00:00"
+    "last_checked": "2026-12-02T17:01:31.004284+00:00"
   },
   {
     "orden": "106287031",
