@@ -561,7 +561,7 @@
     "cerrado": false,
     "demora_avisada": true,
     "registrado": "2026-09-05T02:32:04.084659+00:00",
-    "last_checked": "2026-12-02T17:01:31.669212+00:00"
+    "last_checked": "2026-12-02T17:31:33.704355+00:00"
   },
   {
     "orden": "94672142",
@@ -909,7 +909,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-09-24T16:31:25.947300+00:00",
-    "last_checked": "2026-12-02T17:01:31.669206+00:00"
+    "last_checked": "2026-12-02T17:31:33.704348+00:00"
   },
   {
     "orden": "97152392",
@@ -1895,20 +1895,20 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-11-28T22:01:23.844759+00:00",
-    "last_checked": "2026-12-02T17:01:31.669194+00:00"
+    "last_checked": "2026-12-02T17:31:33.704326+00:00"
   },
   {
     "orden": "106113756",
     "codigo": "7TD3",
-    "estado": "En tránsito",
+    "estado": "En destino",
     "fecha_envio": "01-12-2026",
-    "avisado": false,
+    "avisado": true,
     "registro_avisado": true,
     "en_portal": true,
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-01T13:31:59.620449+00:00",
-    "last_checked": "2026-12-02T17:01:31.669129+00:00"
+    "last_checked": "2026-12-02T17:31:33.218575+00:00"
   },
   {
     "orden": "106116578",
@@ -1921,7 +1921,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-01T14:07:25.329892+00:00",
-    "last_checked": "2026-12-02T17:01:31.624905+00:00"
+    "last_checked": "2026-12-02T17:31:33.151302+00:00"
   },
   {
     "orden": "106126852",
@@ -1934,7 +1934,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-01T15:31:50.297997+00:00",
-    "last_checked": "2026-12-02T17:01:31.669080+00:00"
+    "last_checked": "2026-12-02T17:31:33.218530+00:00"
   },
   {
     "orden": "106249656",
@@ -1946,19 +1946,19 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-02T01:01:09.692928+00:00",
-    "last_checked": "2026-12-02T17:01:31.004284+00:00"
+    "last_checked": "2026-12-02T17:31:33.151274+00:00"
   },
   {
     "orden": "106287031",
     "codigo": "NDCP",
     "estado": "En origen",
-    "fecha_envio": "01-12-2026",
+    "fecha_envio": "02-12-2026",
     "avisado": false,
     "registro_avisado": true,
-    "en_portal": false,
+    "en_portal": true,
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-02T13:34:59.342450+00:00",
-    "last_checked": "2026-12-02T13:34:59.342450+00:00"
+    "last_checked": "2026-12-02T17:31:28.273329+00:00"
   }
 ]
