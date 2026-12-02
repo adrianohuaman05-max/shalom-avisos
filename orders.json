@@ -561,7 +561,7 @@
     "cerrado": false,
     "demora_avisada": true,
     "registrado": "2026-09-05T02:32:04.084659+00:00",
-    "last_checked": "2026-12-02T18:01:38.438754+00:00"
+    "last_checked": "2026-12-02T18:31:48.546668+00:00"
   },
   {
     "orden": "94672142",
@@ -909,7 +909,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-09-24T16:31:25.947300+00:00",
-    "last_checked": "2026-12-02T18:01:38.438748+00:00"
+    "last_checked": "2026-12-02T18:31:48.546662+00:00"
   },
   {
     "orden": "97152392",
@@ -1895,7 +1895,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-11-28T22:01:23.844759+00:00",
-    "last_checked": "2026-12-02T18:01:38.438740+00:00"
+    "last_checked": "2026-12-02T18:31:48.546654+00:00"
   },
   {
     "orden": "106113756",
@@ -1908,7 +1908,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-01T13:31:59.620449+00:00",
-    "last_checked": "2026-12-02T18:01:38.438727+00:00"
+    "last_checked": "2026-12-02T18:31:48.546641+00:00"
   },
   {
     "orden": "106116578",
@@ -1921,7 +1921,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-01T14:07:25.329892+00:00",
-    "last_checked": "2026-12-02T18:01:38.433180+00:00"
+    "last_checked": "2026-12-02T18:31:48.454041+00:00"
   },
   {
     "orden": "106126852",
@@ -1934,7 +1934,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-01T15:31:50.297997+00:00",
-    "last_checked": "2026-12-02T18:01:38.438691+00:00"
+    "last_checked": "2026-12-02T18:31:48.546594+00:00"
   },
   {
     "orden": "106249656",
@@ -1946,7 +1946,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-02T01:01:09.692928+00:00",
-    "last_checked": "2026-12-02T18:01:38.433166+00:00"
+    "last_checked": "2026-12-02T18:31:48.454027+00:00"
   },
   {
     "orden": "106287031",
@@ -1959,6 +1959,6 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-02T13:34:59.342450+00:00",
-    "last_checked": "2026-12-02T18:01:38.433121+00:00"
+    "last_checked": "2026-12-02T18:31:48.453994+00:00"
   }
 ]
