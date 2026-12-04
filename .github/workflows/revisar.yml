@@ -2,7 +2,9 @@ name: Revisar pedidos Shalom
 # Las que lanza el Worker por un /revisar o un toque en Telegram llevan el
 # numero del mensaje en el nombre: asi el Worker sabe que ya la disparo y no
 # la repite (ver cron-externo/worker.js).
-run-name: ${{ inputs.telegram && format('Pedido por Telegram #{0}', inputs.telegram) || 'Revisar pedidos Shalom' }}
+# Entre comillas: sin ellas, el " #" de adentro empieza un comentario de YAML,
+# la expresion queda cortada y GitHub rechaza el workflow entero (04/12).
+run-name: "${{ inputs.telegram && format('Pedido por Telegram #{0}', inputs.telegram) || 'Revisar pedidos Shalom' }}"
 
 on:
   schedule:
