@@ -561,7 +561,7 @@
     "cerrado": false,
     "demora_avisada": true,
     "registrado": "2026-09-05T02:32:04.084659+00:00",
-    "last_checked": "2026-12-04T16:31:12.681578+00:00"
+    "last_checked": "2026-12-04T17:01:05.582072+00:00"
   },
   {
     "orden": "94672142",
@@ -909,7 +909,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-09-24T16:31:25.947300+00:00",
-    "last_checked": "2026-12-04T16:31:12.681570+00:00"
+    "last_checked": "2026-12-04T17:01:05.582067+00:00"
   },
   {
     "orden": "97152392",
@@ -1934,7 +1934,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-01T15:31:50.297997+00:00",
-    "last_checked": "2026-12-04T16:31:12.681559+00:00"
+    "last_checked": "2026-12-04T17:01:05.582061+00:00"
   },
   {
     "orden": "106249656",
@@ -1959,7 +1959,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-02T13:34:59.342450+00:00",
-    "last_checked": "2026-12-04T16:31:12.681513+00:00"
+    "last_checked": "2026-12-04T17:01:05.582046+00:00"
   },
   {
     "orden": "106459441",
@@ -1972,42 +1972,42 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-03T13:03:01.946891+00:00",
-    "last_checked": "2026-12-04T16:31:12.666082+00:00"
+    "last_checked": "2026-12-04T17:01:05.582029+00:00"
   },
   {
     "orden": "106623316",
     "codigo": "W3PJ",
-    "estado": "En origen",
+    "estado": "En tránsito",
     "fecha_envio": "04-12-2026",
     "avisado": false,
     "registro_avisado": true,
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-04T16:30:54.948468+00:00",
-    "last_checked": "2026-12-04T16:30:54.948485+00:00"
+    "last_checked": "2026-12-04T17:01:05.540335+00:00"
   },
   {
     "orden": "106623280",
     "codigo": "DPMH",
-    "estado": "En origen",
+    "estado": "En tránsito",
     "fecha_envio": "04-12-2026",
     "avisado": false,
     "registro_avisado": true,
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-04T16:31:00.737986+00:00",
-    "last_checked": "2026-12-04T16:31:00.738001+00:00"
+    "last_checked": "2026-12-04T17:01:05.581975+00:00"
   },
   {
     "orden": "106623530",
     "codigo": "KDWK",
-    "estado": "En origen",
+    "estado": "En tránsito",
     "fecha_envio": "04-12-2026",
     "avisado": false,
     "registro_avisado": true,
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-04T16:31:07.243089+00:00",
-    "last_checked": "2026-12-04T16:31:07.243103+00:00"
+    "last_checked": "2026-12-04T17:01:05.582009+00:00"
   }
 ]
