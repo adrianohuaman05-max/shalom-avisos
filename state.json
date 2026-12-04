@@ -1,8 +1,8 @@
 {
-  "telegram_offset": 841229867,
+  "telegram_offset": 841229869,
   "fallos_seguidos": 0,
   "ultimo_fallo_avisado": "2026-11-19T05:01:26.229114+00:00",
-  "ultima_renovacion_sesion": "2026-12-04T11:30:49.595878+00:00",
+  "ultima_renovacion_sesion": "2026-12-04T12:05:03.851795+00:00",
   "envios": {
     "d98f463716cc": {
       "estado": "ok",
@@ -64,6 +64,13 @@
       "caja": "l",
       "msg": 612,
       "para": "2026-12-04T08:00:00-05:00"
+    },
+    "9804a155e5f8": {
+      "estado": "incierto",
+      "fecha": "2026-12-03",
+      "caja": "l",
+      "msg": 614,
+      "msg_incierto": 615
     }
   },
   "telegram_bot": "fc2113caefc0",
