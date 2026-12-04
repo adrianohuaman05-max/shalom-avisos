@@ -2,7 +2,7 @@
   "telegram_offset": 841229869,
   "fallos_seguidos": 0,
   "ultimo_fallo_avisado": "2026-11-19T05:01:26.229114+00:00",
-  "ultima_renovacion_sesion": "2026-12-04T14:04:21.884327+00:00",
+  "ultima_renovacion_sesion": "2026-12-04T15:31:11.538682+00:00",
   "envios": {
     "d98f463716cc": {
       "estado": "ok",
@@ -74,5 +74,6 @@
     }
   },
   "telegram_bot": "fc2113caefc0",
-  "envios_ultimo_fallo": "2026-12-02T16:02:59.836441+00:00"
+  "envios_ultimo_fallo": "2026-12-02T16:02:59.836441+00:00",
+  "comandos_telegram": 1
 }
