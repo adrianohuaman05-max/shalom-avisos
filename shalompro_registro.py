@@ -19,9 +19,9 @@ público (js/app.js):
                         celular no deja seguir.
   5. Cobro Seguro       viene en "No deseo el servicio" y así se queda.
   6. Clave              teclado con los números DESORDENADOS (se busca cada
-                        dígito por su rótulo). La declaración jurada no
-                        aparece sin documentación; es opcional y se deja sin
-                        marcar (marcada, exige guía de remisión).
+                        dígito por su rótulo). Al lado, desde el 2026-12-04,
+                        la Declaración Jurada obligatoria: "Usted declara
+                        enviar:" (ver DECLARACION).
   Recorrido completo hasta el paso 6 el 2026-11-09 con Aldahir: caja L,
   PARCONA (565) → CRUZ DE MOTUPE (144), S/18, sin crear nada.
   →  "Continuar" con el asistente en el paso 6 es el que crea la orden
@@ -69,6 +69,18 @@ NOMBRE_PRODUCTO = {"sobre": "Sobre", "xxs": "Caja Paquete XXS", "xs": "Caja Paqu
                    "s": "Caja Paquete S", "m": "Caja Paquete M", "l": "Caja Paquete L"}
 
 PASO_QUE_CREA = 6       # "Continuar" con el asistente aquí crea la orden
+
+# Declaración Jurada (paso 6, desde el 2026-12-04): un <select
+# id="declaracion_jurada_tipo"> obligatorio, "Usted declara enviar:". Sin
+# elegir, Continuar no envía nada y dice "Debe seleccionar una opción de
+# declaración jurada para continuar" (así fallaron los tres del 03/12). Las
+# opciones son todas "(Uso personal)" y no hay de alimentos: Shalom le dijo
+# a Aldahir que, mientras no pongan "Otros", use Documentos. El valor de
+# cada opción es su propio texto. Shalom la pide salvo que remitente o
+# destinatario usen RUC (11 cifras; sworn-declaration-*.js); entonces no
+# sale y se deja vacía.
+DECLARACION = os.environ.get("SHALOM_DECLARACION", "").strip() or "Documentos (Uso personal)"
+_FALTA_DECLARACION = re.compile(r"seleccionar una opci[oó]n de declaraci[oó]n jurada", re.I)
 ESPERA = 30000
 
 # Lo que se lee del formulario. Nunca devuelve nombres, DNI ni teléfonos:
@@ -121,7 +133,7 @@ _ESTADO_JS = r"""
     precio: Number(s.price) || 0,
     sobreprotegido: Number(s.warranty) || 0,
     cobro_seguro: Number(s.collection_service) || 0,
-    declaracion: !!(s.declaracion_jurada && s.declaracion_jurada.tipo),
+    declaracion: (s.declaracion_jurada && s.declaracion_jurada.tipo) || '',
     destinatario: !!s.receiver_uuid,
     destinatario_tiene_celular: !!(s.receiver && (s.receiver.phone || s.receiver.phone_masked)),
     clave_puesta: (s.code || '').length,
@@ -257,7 +269,8 @@ def crear_envio(pro, datos, enviar=True):
     precio = _tarifa_y_adicionales(page)
     separado = _destinatario(page, datos)
     _hasta_la_clave(page, datos["clave"])
-    _revisar_antes_de_crear(page, datos)
+    pide_declaracion = _declaracion_jurada(page)
+    _revisar_antes_de_crear(page, datos, pide_declaracion)
 
     if not enviar:
         return {"preparado": True, "precio": precio, "nombre_separado": separado}
@@ -441,10 +454,24 @@ def _marcar_clave(page, clave):
         page.wait_for_timeout(250)
 
 
-@_paso("revisión final")
-def _revisar_antes_de_crear(page, datos):
-    """Lo último antes de crear: todo tiene que ser lo que se pidió."""
-    e = estado(page, datos["clave"])
+@_paso("declaración jurada")
+def _declaracion_jurada(page):
+    """Elige DECLARACION si Shalom pide la declaración. True si la pidió."""
+    sel = page.locator("select#declaracion_jurada_tipo").filter(visible=True)
+    if not sel.count():
+        return False
+    opciones = [o.strip() for o in sel.first.locator("option").all_inner_texts()]
+    if DECLARACION not in opciones:
+        raise NoSeEnvio(f"La declaración jurada ya no ofrece «{DECLARACION}»: Shalom cambió "
+                        f"las opciones ({', '.join(o for o in opciones if o != 'Seleccionar')}).")
+    sel.first.select_option(value=DECLARACION)
+    _esperar(page, lambda e: e.get("declaracion") == DECLARACION,
+             "la declaración jurada elegida", segundos=5)
+    return True
+
+
+def problemas_antes_de_crear(e, datos, pide_declaracion):
+    """Lo que no cuadra en el estado `e` del formulario (lista vacía = todo bien)."""
     problemas = []
     if e.get("paso") != PASO_QUE_CREA:
         problemas.append(f"paso {e.get('paso')}")
@@ -458,18 +485,33 @@ def _revisar_antes_de_crear(page, datos):
         problemas.append("sin destinatario")
     if not e.get("clave_ok"):
         problemas.append("clave distinta")
-    if e.get("sobreprotegido") or e.get("cobro_seguro") or e.get("declaracion"):
+    if e.get("sobreprotegido") or e.get("cobro_seguro"):
         problemas.append("un servicio adicional quedó marcado")
+    if pide_declaracion and e.get("declaracion") != DECLARACION:
+        problemas.append("declaración jurada sin elegir")
+    return problemas
+
+
+@_paso("revisión final")
+def _revisar_antes_de_crear(page, datos, pide_declaracion=False):
+    """Lo último antes de crear: todo tiene que ser lo que se pidió."""
+    problemas = problemas_antes_de_crear(estado(page, datos["clave"]), datos, pide_declaracion)
     if problemas:
         raise NoSeEnvio("Antes de crear, el formulario no cuadra: " + ", ".join(problemas) + ".")
 
 
 def _esperar_resultado(page):
     """Tras el toque final: el número de orden sale en el propio formulario."""
-    for _ in range(120):
+    for i in range(120):
         e = estado(page)
         if e.get("guia"):
             return e
+        # El aviso de la declaración sale ANTES del POST (lo valida el propio
+        # formulario): seguro que no se creó nada, no es incierto.
+        if i >= 4 and e.get("paso") == PASO_QUE_CREA and \
+                page.get_by_text(_FALTA_DECLARACION).filter(visible=True).count():
+            raise NoSeEnvio("Shalom pide elegir la declaración jurada y no quedó elegida. "
+                            "No se creó nada.")
         page.wait_for_timeout(500)
     # Se pulsó y no apareció: puede que sí se haya creado. Incierto.
     raise RuntimeError("Pulsé crear y no apareció el número de orden.")

@@ -534,6 +534,24 @@ check("clave mala: el aviso dice qué hacer",
       aviso_clave, "La clave de hoy es repetida o seguida y Shalom la rechaza: "
       "cámbiala en el Sheets y vuelve a intentar.")
 
+# ── la declaración jurada (obligatoria desde el 2026-12-04) ──────────
+DATOS_DJ = {"caja": "l", "clave": "2580", "agencia_id": 144}
+BIEN_DJ = {"paso": 6, "producto": "Caja Paquete L", "origen": 565, "destino": 144, "destinatario": True,
+           "clave_ok": True, "sobreprotegido": 0, "cobro_seguro": 0, "declaracion": spr.DECLARACION}
+check("declaración: por defecto Documentos (lo que indicó Shalom)", spr.DECLARACION, "Documentos (Uso personal)")
+check("declaración: elegida y pedida, todo cuadra", spr.problemas_antes_de_crear(BIEN_DJ, DATOS_DJ, True), [])
+check("declaración: pedida y sin elegir, no se crea",
+      spr.problemas_antes_de_crear(dict(BIEN_DJ, declaracion=""), DATOS_DJ, True), ["declaración jurada sin elegir"])
+check("declaración: pedida con otra opción, no se crea",
+      spr.problemas_antes_de_crear(dict(BIEN_DJ, declaracion="Ropa (Uso personal)"), DATOS_DJ, True),
+      ["declaración jurada sin elegir"])
+check("declaración: ya no cuenta como servicio adicional",
+      spr.problemas_antes_de_crear(BIEN_DJ, DATOS_DJ, False), [])
+check("declaración: si Shalom no la pide, vacía también vale",
+      spr.problemas_antes_de_crear(dict(BIEN_DJ, declaracion=""), DATOS_DJ, False), [])
+check("el aviso de Shalom se reconoce",
+      bool(spr._FALTA_DECLARACION.search("Debe seleccionar una opción de declaración jurada para continuar")), True)
+
 print()
 if fallos:
     print(f"{len(fallos)} prueba(s) fallaron.")
