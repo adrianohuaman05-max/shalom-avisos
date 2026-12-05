@@ -561,7 +561,7 @@
     "cerrado": false,
     "demora_avisada": true,
     "registrado": "2026-09-05T02:32:04.084659+00:00",
-    "last_checked": "2026-12-05T16:30:54.526948+00:00"
+    "last_checked": "2026-12-05T17:01:00.683646+00:00"
   },
   {
     "orden": "94672142",
@@ -909,7 +909,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-09-24T16:31:25.947300+00:00",
-    "last_checked": "2026-12-05T16:30:54.526944+00:00"
+    "last_checked": "2026-12-05T17:01:00.683634+00:00"
   },
   {
     "orden": "97152392",
@@ -1934,7 +1934,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-01T15:31:50.297997+00:00",
-    "last_checked": "2026-12-05T16:30:54.526939+00:00"
+    "last_checked": "2026-12-05T17:01:00.683617+00:00"
   },
   {
     "orden": "106249656",
@@ -1959,7 +1959,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-02T13:34:59.342450+00:00",
-    "last_checked": "2026-12-05T16:30:54.526923+00:00"
+    "last_checked": "2026-12-05T17:01:00.683569+00:00"
   },
   {
     "orden": "106459441",
@@ -1972,7 +1972,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-03T13:03:01.946891+00:00",
-    "last_checked": "2026-12-05T16:30:54.526900+00:00"
+    "last_checked": "2026-12-05T17:01:00.683513+00:00"
   },
   {
     "orden": "106623316",
@@ -1996,7 +1996,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-04T16:31:00.737986+00:00",
-    "last_checked": "2026-12-05T16:30:54.513897+00:00"
+    "last_checked": "2026-12-05T17:01:00.683400+00:00"
   },
   {
     "orden": "106623530",
@@ -2008,12 +2008,12 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-04T16:31:07.243089+00:00",
-    "last_checked": "2026-12-05T16:30:54.526888+00:00"
+    "last_checked": "2026-12-05T17:01:00.683484+00:00"
   },
   {
     "orden": "106780884",
     "codigo": "H9M9",
-    "estado": "En origen",
+    "estado": "En tránsito",
     "fecha_envio": "05-12-2026",
     "avisado": false,
     "registro_avisado": true,
@@ -2021,6 +2021,6 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-05T13:31:41.046975+00:00",
-    "last_checked": "2026-12-05T16:30:54.513871+00:00"
+    "last_checked": "2026-12-05T17:01:00.675283+00:00"
   }
 ]
