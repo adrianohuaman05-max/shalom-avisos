@@ -554,14 +554,14 @@
   {
     "orden": "94683198",
     "codigo": "7H3D",
-    "estado": "Entregado",
+    "estado": "En tránsito",
     "fecha_envio": "04-09-2026",
     "avisado": true,
     "registro_avisado": true,
-    "cerrado": true,
+    "cerrado": false,
     "demora_avisada": true,
     "registrado": "2026-09-05T02:32:04.084659+00:00",
-    "last_checked": "2026-12-07T22:00:50.188001+00:00"
+    "last_checked": "2026-12-07T23:00:52.724247+00:00"
   },
   {
     "orden": "94672142",
@@ -902,14 +902,14 @@
   {
     "orden": "97152484",
     "codigo": "WHM9",
-    "estado": "Entregado",
+    "estado": "En destino",
     "fecha_envio": "24-09-2026",
     "avisado": true,
     "registro_avisado": true,
-    "cerrado": true,
+    "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-09-24T16:31:25.947300+00:00",
-    "last_checked": "2026-12-07T22:00:50.187996+00:00"
+    "last_checked": "2026-12-07T23:00:52.724243+00:00"
   },
   {
     "orden": "97152392",
@@ -1926,15 +1926,15 @@
   {
     "orden": "106126852",
     "codigo": "MH9H",
-    "estado": "Entregado",
+    "estado": "En destino",
     "fecha_envio": "01-12-2026",
     "avisado": true,
     "registro_avisado": true,
     "en_portal": true,
-    "cerrado": true,
+    "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-01T15:31:50.297997+00:00",
-    "last_checked": "2026-12-07T22:00:50.187991+00:00"
+    "last_checked": "2026-12-07T23:00:52.724238+00:00"
   },
   {
     "orden": "106249656",
@@ -1951,15 +1951,15 @@
   {
     "orden": "106287031",
     "codigo": "NDCP",
-    "estado": "Entregado",
+    "estado": "En destino",
     "fecha_envio": "02-12-2026",
     "avisado": true,
     "registro_avisado": true,
     "en_portal": true,
-    "cerrado": true,
+    "cerrado": false,
     "demora_avisada": true,
     "registrado": "2026-12-02T13:34:59.342450+00:00",
-    "last_checked": "2026-12-07T22:00:50.187982+00:00"
+    "last_checked": "2026-12-07T23:00:52.724230+00:00"
   },
   {
     "orden": "106459441",
@@ -2013,50 +2013,50 @@
   {
     "orden": "106780884",
     "codigo": "H9M9",
-    "estado": "Entregado",
+    "estado": "En destino",
     "fecha_envio": "05-12-2026",
     "avisado": true,
     "registro_avisado": true,
     "en_portal": true,
-    "cerrado": true,
+    "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-05T13:31:41.046975+00:00",
-    "last_checked": "2026-12-07T22:00:50.187973+00:00"
+    "last_checked": "2026-12-07T23:00:52.724221+00:00"
   },
   {
     "orden": "106931293",
     "codigo": "K3TD",
-    "estado": "Entregado",
+    "estado": "En tránsito",
     "fecha_envio": "06-12-2026",
     "avisado": false,
     "registro_avisado": true,
-    "cerrado": true,
+    "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-06T18:31:02.362398+00:00",
-    "last_checked": "2026-12-07T22:00:50.174712+00:00"
+    "last_checked": "2026-12-07T23:00:52.704679+00:00"
   },
   {
     "orden": "106931294",
     "codigo": "TTKH",
-    "estado": "Entregado",
+    "estado": "En tránsito",
     "fecha_envio": "06-12-2026",
     "avisado": false,
     "registro_avisado": true,
-    "cerrado": true,
+    "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-06T18:31:08.027442+00:00",
-    "last_checked": "2026-12-07T22:00:50.187923+00:00"
+    "last_checked": "2026-12-07T23:00:52.724175+00:00"
   },
   {
     "orden": "106946216",
     "codigo": "D3K9",
-    "estado": "Entregado",
+    "estado": "En tránsito",
     "fecha_envio": "06-12-2026",
     "avisado": false,
     "registro_avisado": true,
-    "cerrado": true,
+    "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-06T18:31:12.686099+00:00",
-    "last_checked": "2026-12-07T22:00:50.187955+00:00"
+    "last_checked": "2026-12-07T23:00:52.724203+00:00"
   }
 ]
