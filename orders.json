@@ -561,7 +561,7 @@
     "cerrado": false,
     "demora_avisada": true,
     "registrado": "2026-09-05T02:32:04.084659+00:00",
-    "last_checked": "2026-12-09T21:31:29.271109+00:00"
+    "last_checked": "2026-12-09T22:01:02.811585+00:00"
   },
   {
     "orden": "94672142",
@@ -909,7 +909,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-09-24T16:31:25.947300+00:00",
-    "last_checked": "2026-12-09T21:31:29.271103+00:00"
+    "last_checked": "2026-12-09T22:01:02.811577+00:00"
   },
   {
     "orden": "97152392",
@@ -2033,7 +2033,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-06T18:31:02.362398+00:00",
-    "last_checked": "2026-12-09T21:31:29.271076+00:00"
+    "last_checked": "2026-12-09T22:01:02.811531+00:00"
   },
   {
     "orden": "106931294",
@@ -2045,7 +2045,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-06T18:31:08.027442+00:00",
-    "last_checked": "2026-12-09T21:31:29.271095+00:00"
+    "last_checked": "2026-12-09T22:01:02.811565+00:00"
   },
   {
     "orden": "106946216",
@@ -2062,13 +2062,13 @@
   {
     "orden": "107184989",
     "codigo": "HMTH",
-    "estado": "En tránsito",
+    "estado": "En destino",
     "fecha_envio": "08-12-2026",
-    "avisado": false,
+    "avisado": true,
     "registro_avisado": true,
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-08T18:13:21.811383+00:00",
-    "last_checked": "2026-12-09T21:31:29.257362+00:00"
+    "last_checked": "2026-12-09T22:01:01.703838+00:00"
   }
 ]
