@@ -561,7 +561,7 @@
     "cerrado": false,
     "demora_avisada": true,
     "registrado": "2026-09-05T02:32:04.084659+00:00",
-    "last_checked": "2026-12-09T14:01:23.388210+00:00"
+    "last_checked": "2026-12-09T14:31:20.663757+00:00"
   },
   {
     "orden": "94672142",
@@ -909,7 +909,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-09-24T16:31:25.947300+00:00",
-    "last_checked": "2026-12-09T14:01:23.388202+00:00"
+    "last_checked": "2026-12-09T14:31:20.663751+00:00"
   },
   {
     "orden": "97152392",
@@ -2026,14 +2026,14 @@
   {
     "orden": "106931293",
     "codigo": "K3TD",
-    "estado": "En tránsito",
+    "estado": "En destino",
     "fecha_envio": "06-12-2026",
-    "avisado": false,
+    "avisado": true,
     "registro_avisado": true,
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-06T18:31:02.362398+00:00",
-    "last_checked": "2026-12-09T14:01:23.388143+00:00"
+    "last_checked": "2026-12-09T14:31:19.303908+00:00"
   },
   {
     "orden": "106931294",
@@ -2045,7 +2045,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-06T18:31:08.027442+00:00",
-    "last_checked": "2026-12-09T14:01:23.388190+00:00"
+    "last_checked": "2026-12-09T14:31:20.663734+00:00"
   },
   {
     "orden": "106946216",
@@ -2069,6 +2069,6 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-08T18:13:21.811383+00:00",
-    "last_checked": "2026-12-09T14:01:23.347112+00:00"
+    "last_checked": "2026-12-09T14:31:19.289486+00:00"
   }
 ]
