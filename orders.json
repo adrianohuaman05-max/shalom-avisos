@@ -561,7 +561,7 @@
     "cerrado": false,
     "demora_avisada": true,
     "registrado": "2026-09-05T02:32:04.084659+00:00",
-    "last_checked": "2026-12-09T23:00:57.884476+00:00"
+    "last_checked": "2026-12-09T23:31:34.619577+00:00"
   },
   {
     "orden": "94672142",
@@ -909,7 +909,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-09-24T16:31:25.947300+00:00",
-    "last_checked": "2026-12-09T23:00:57.884468+00:00"
+    "last_checked": "2026-12-09T23:31:34.619570+00:00"
   },
   {
     "orden": "97152392",
@@ -2033,7 +2033,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-06T18:31:02.362398+00:00",
-    "last_checked": "2026-12-09T23:00:57.884437+00:00"
+    "last_checked": "2026-12-09T23:31:34.619533+00:00"
   },
   {
     "orden": "106931294",
@@ -2045,7 +2045,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-06T18:31:08.027442+00:00",
-    "last_checked": "2026-12-09T23:00:57.884457+00:00"
+    "last_checked": "2026-12-09T23:31:34.619561+00:00"
   },
   {
     "orden": "106946216",
@@ -2062,11 +2062,11 @@
   {
     "orden": "107184989",
     "codigo": "HMTH",
-    "estado": "En destino",
+    "estado": "Entregado",
     "fecha_envio": "08-12-2026",
     "avisado": true,
     "registro_avisado": true,
-    "cerrado": false,
+    "cerrado": true,
     "demora_avisada": false,
     "registrado": "2026-12-08T18:13:21.811383+00:00",
     "last_checked": "2026-12-09T23:00:57.884401+00:00"
@@ -2078,10 +2078,22 @@
     "fecha_envio": "09-12-2026",
     "avisado": false,
     "registro_avisado": true,
-    "en_portal": false,
+    "en_portal": true,
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-09T23:04:00.988599+00:00",
-    "last_checked": "2026-12-09T23:04:00.988599+00:00"
+    "last_checked": "2026-12-09T23:31:21.443105+00:00"
+  },
+  {
+    "orden": "107412392",
+    "codigo": "CCWM",
+    "estado": "En origen",
+    "fecha_envio": "09-12-2026",
+    "avisado": false,
+    "registro_avisado": true,
+    "cerrado": false,
+    "demora_avisada": false,
+    "registrado": "2026-12-09T23:31:29.142474+00:00",
+    "last_checked": "2026-12-09T23:31:29.142512+00:00"
   }
 ]
