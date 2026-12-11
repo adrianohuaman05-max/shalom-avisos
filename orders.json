@@ -561,7 +561,7 @@
     "cerrado": false,
     "demora_avisada": true,
     "registrado": "2026-09-05T02:32:04.084659+00:00",
-    "last_checked": "2026-12-10T23:30:50.132450+00:00"
+    "last_checked": "2026-12-11T00:01:02.339890+00:00"
   },
   {
     "orden": "94672142",
@@ -909,7 +909,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-09-24T16:31:25.947300+00:00",
-    "last_checked": "2026-12-10T23:30:50.132445+00:00"
+    "last_checked": "2026-12-11T00:01:02.339882+00:00"
   },
   {
     "orden": "97152392",
@@ -2045,7 +2045,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-06T18:31:08.027442+00:00",
-    "last_checked": "2026-12-10T23:30:50.132440+00:00"
+    "last_checked": "2026-12-11T00:01:02.339873+00:00"
   },
   {
     "orden": "106946216",
@@ -2082,7 +2082,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-09T23:04:00.988599+00:00",
-    "last_checked": "2026-12-10T23:30:50.132405+00:00"
+    "last_checked": "2026-12-11T00:01:02.339821+00:00"
   },
   {
     "orden": "107412392",
@@ -2094,6 +2094,6 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-09T23:31:29.142474+00:00",
-    "last_checked": "2026-12-10T23:30:50.132430+00:00"
+    "last_checked": "2026-12-11T00:01:02.339856+00:00"
   }
 ]
