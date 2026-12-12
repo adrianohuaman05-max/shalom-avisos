@@ -561,7 +561,7 @@
     "cerrado": false,
     "demora_avisada": true,
     "registrado": "2026-09-05T02:32:04.084659+00:00",
-    "last_checked": "2026-12-12T02:30:58.599465+00:00"
+    "last_checked": "2026-12-12T03:00:54.583190+00:00"
   },
   {
     "orden": "94672142",
@@ -909,7 +909,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-09-24T16:31:25.947300+00:00",
-    "last_checked": "2026-12-12T02:30:58.599457+00:00"
+    "last_checked": "2026-12-12T03:00:54.583182+00:00"
   },
   {
     "orden": "97152392",
@@ -2094,6 +2094,6 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-09T23:31:29.142474+00:00",
-    "last_checked": "2026-12-12T02:30:58.599417+00:00"
+    "last_checked": "2026-12-12T03:00:54.583157+00:00"
   }
 ]
