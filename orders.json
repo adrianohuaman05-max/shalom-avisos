@@ -561,7 +561,7 @@
     "cerrado": false,
     "demora_avisada": true,
     "registrado": "2026-09-05T02:32:04.084659+00:00",
-    "last_checked": "2026-12-23T15:31:00.056780+00:00"
+    "last_checked": "2026-12-23T16:01:51.289705+00:00"
   },
   {
     "orden": "94672142",
@@ -909,7 +909,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-09-24T16:31:25.947300+00:00",
-    "last_checked": "2026-12-23T15:31:00.056775+00:00"
+    "last_checked": "2026-12-23T16:01:51.289699+00:00"
   },
   {
     "orden": "97152392",
@@ -2205,7 +2205,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-20T00:33:11.481322+00:00",
-    "last_checked": "2026-12-23T15:31:00.056764+00:00"
+    "last_checked": "2026-12-23T16:01:51.289688+00:00"
   },
   {
     "orden": "109141783",
@@ -2218,7 +2218,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-20T16:32:39.140435+00:00",
-    "last_checked": "2026-12-23T15:31:00.043740+00:00"
+    "last_checked": "2026-12-23T16:01:51.249778+00:00"
   },
   {
     "orden": "109230754",
@@ -2230,7 +2230,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-21T17:31:04.774834+00:00",
-    "last_checked": "2026-12-23T15:31:00.043730+00:00"
+    "last_checked": "2026-12-23T16:01:51.249766+00:00"
   },
   {
     "orden": "109309882",
@@ -2242,19 +2242,19 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-21T22:01:09.451566+00:00",
-    "last_checked": "2026-12-23T15:31:00.043703+00:00"
+    "last_checked": "2026-12-23T16:01:51.249739+00:00"
   },
   {
     "orden": "109642235",
     "codigo": "MNN9",
     "estado": "En origen",
-    "fecha_envio": "22-12-2026",
+    "fecha_envio": "23-12-2026",
     "avisado": false,
     "registro_avisado": true,
-    "en_portal": false,
+    "en_portal": true,
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-23T15:02:00.081150+00:00",
-    "last_checked": "2026-12-23T15:02:00.081150+00:00"
+    "last_checked": "2026-12-23T16:01:43.463524+00:00"
   }
 ]
