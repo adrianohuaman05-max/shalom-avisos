@@ -561,7 +561,7 @@
     "cerrado": false,
     "demora_avisada": true,
     "registrado": "2026-09-05T02:32:04.084659+00:00",
-    "last_checked": "2026-12-27T14:01:12.262175+00:00"
+    "last_checked": "2026-12-27T14:31:00.112313+00:00"
   },
   {
     "orden": "94672142",
@@ -909,7 +909,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-09-24T16:31:25.947300+00:00",
-    "last_checked": "2026-12-27T14:01:12.262169+00:00"
+    "last_checked": "2026-12-27T14:31:00.112306+00:00"
   },
   {
     "orden": "97152392",
@@ -2205,17 +2205,17 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-20T00:33:11.481322+00:00",
-    "last_checked": "2026-12-27T14:01:12.262161+00:00"
+    "last_checked": "2026-12-27T14:31:00.112297+00:00"
   },
   {
     "orden": "109141783",
     "codigo": "HKK3",
-    "estado": "En destino",
+    "estado": "Entregado",
     "fecha_envio": "20-12-2026",
     "avisado": true,
     "registro_avisado": true,
     "en_portal": true,
-    "cerrado": false,
+    "cerrado": true,
     "demora_avisada": false,
     "registrado": "2026-12-20T16:32:39.140435+00:00",
     "last_checked": "2026-12-27T14:01:12.262147+00:00"
@@ -2242,7 +2242,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-21T22:01:09.451566+00:00",
-    "last_checked": "2026-12-27T14:01:12.262132+00:00"
+    "last_checked": "2026-12-27T14:31:00.112280+00:00"
   },
   {
     "orden": "109642235",
@@ -2255,7 +2255,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-23T15:02:00.081150+00:00",
-    "last_checked": "2026-12-27T14:01:12.262111+00:00"
+    "last_checked": "2026-12-27T14:31:00.112255+00:00"
   },
   {
     "orden": "109905152",
@@ -2267,6 +2267,6 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-26T17:31:13.703270+00:00",
-    "last_checked": "2026-12-27T14:01:12.245127+00:00"
+    "last_checked": "2026-12-27T14:31:00.096750+00:00"
   }
 ]
