@@ -561,7 +561,7 @@
     "cerrado": false,
     "demora_avisada": true,
     "registrado": "2026-09-05T02:32:04.084659+00:00",
-    "last_checked": "2026-12-29T14:31:03.104494+00:00"
+    "last_checked": "2026-12-29T15:01:07.630623+00:00"
   },
   {
     "orden": "94672142",
@@ -909,7 +909,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-09-24T16:31:25.947300+00:00",
-    "last_checked": "2026-12-29T14:31:03.104488+00:00"
+    "last_checked": "2026-12-29T15:01:07.630617+00:00"
   },
   {
     "orden": "97152392",
@@ -2205,7 +2205,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-20T00:33:11.481322+00:00",
-    "last_checked": "2026-12-29T14:31:03.104478+00:00"
+    "last_checked": "2026-12-29T15:01:07.630608+00:00"
   },
   {
     "orden": "109141783",
@@ -2235,11 +2235,11 @@
   {
     "orden": "109309882",
     "codigo": "JMHW",
-    "estado": "En destino",
+    "estado": "Entregado",
     "fecha_envio": "21-12-2026",
     "avisado": true,
     "registro_avisado": true,
-    "cerrado": false,
+    "cerrado": true,
     "demora_avisada": false,
     "registrado": "2026-12-21T22:01:09.451566+00:00",
     "last_checked": "2026-12-29T14:31:03.104460+00:00"
@@ -2267,7 +2267,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-26T17:31:13.703270+00:00",
-    "last_checked": "2026-12-29T14:31:03.104437+00:00"
+    "last_checked": "2026-12-29T15:01:07.630585+00:00"
   },
   {
     "orden": "110155609",
@@ -2280,6 +2280,6 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-28T21:12:31.380043+00:00",
-    "last_checked": "2026-12-29T14:31:03.097879+00:00"
+    "last_checked": "2026-12-29T15:01:07.623695+00:00"
   }
 ]
