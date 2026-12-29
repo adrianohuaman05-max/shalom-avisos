@@ -561,7 +561,7 @@
     "cerrado": false,
     "demora_avisada": true,
     "registrado": "2026-09-05T02:32:04.084659+00:00",
-    "last_checked": "2026-12-29T20:31:03.024774+00:00"
+    "last_checked": "2026-12-29T21:00:58.980018+00:00"
   },
   {
     "orden": "94672142",
@@ -909,7 +909,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-09-24T16:31:25.947300+00:00",
-    "last_checked": "2026-12-29T20:31:03.024767+00:00"
+    "last_checked": "2026-12-29T21:00:58.980011+00:00"
   },
   {
     "orden": "97152392",
@@ -2205,7 +2205,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-20T00:33:11.481322+00:00",
-    "last_checked": "2026-12-29T20:31:03.024758+00:00"
+    "last_checked": "2026-12-29T21:00:58.979998+00:00"
   },
   {
     "orden": "109141783",
@@ -2260,11 +2260,11 @@
   {
     "orden": "109905152",
     "codigo": "J9TM",
-    "estado": "En destino",
+    "estado": "Entregado",
     "fecha_envio": "26-12-2026",
     "avisado": true,
     "registro_avisado": true,
-    "cerrado": false,
+    "cerrado": true,
     "demora_avisada": false,
     "registrado": "2026-12-26T17:31:13.703270+00:00",
     "last_checked": "2026-12-29T20:31:03.024735+00:00"
@@ -2280,6 +2280,6 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-28T21:12:31.380043+00:00",
-    "last_checked": "2026-12-29T20:31:03.008419+00:00"
+    "last_checked": "2026-12-29T21:00:58.964962+00:00"
   }
 ]
