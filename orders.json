@@ -561,7 +561,7 @@
     "cerrado": false,
     "demora_avisada": true,
     "registrado": "2026-09-05T02:32:04.084659+00:00",
-    "last_checked": "2026-12-30T18:31:16.787515+00:00"
+    "last_checked": "2026-12-30T19:00:52.942392+00:00"
   },
   {
     "orden": "94672142",
@@ -909,7 +909,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-09-24T16:31:25.947300+00:00",
-    "last_checked": "2026-12-30T18:31:16.787508+00:00"
+    "last_checked": "2026-12-30T19:00:52.942387+00:00"
   },
   {
     "orden": "97152392",
@@ -2205,7 +2205,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-20T00:33:11.481322+00:00",
-    "last_checked": "2026-12-30T18:31:16.787486+00:00"
+    "last_checked": "2026-12-30T19:00:52.942381+00:00"
   },
   {
     "orden": "109141783",
@@ -2285,7 +2285,7 @@
   {
     "orden": "110441755",
     "codigo": "J7CC",
-    "estado": "En origen",
+    "estado": "En tránsito",
     "fecha_envio": "30-12-2026",
     "avisado": false,
     "registro_avisado": true,
@@ -2293,7 +2293,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-30T15:32:27.359840+00:00",
-    "last_checked": "2026-12-30T18:30:59.513393+00:00"
+    "last_checked": "2026-12-30T19:00:52.937676+00:00"
   },
   {
     "orden": "110441869",
@@ -2311,13 +2311,13 @@
   {
     "orden": "110462139",
     "codigo": "NNP7",
-    "estado": "En origen",
+    "estado": "En tránsito",
     "fecha_envio": "30-12-2026",
     "avisado": false,
     "registro_avisado": true,
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-30T18:31:11.201679+00:00",
-    "last_checked": "2026-12-30T18:31:11.201692+00:00"
+    "last_checked": "2026-12-30T19:00:52.942349+00:00"
   }
 ]
