@@ -457,6 +457,88 @@ check("la agencia se compara por su último tramo entero",
       [spr._norm(spr.nombre_de_opcion("AREQUIPA / AREQUIPA / AREQUIPA / MALL LAMBRAMANI - AEREO")) == spr._norm("MALL LAMBRAMANI"),
        spr._norm("LIMA / LIMA / SJL / CRUZ\xa0DE MOTUPE".split(" / ")[-1]) == spr._norm("CRUZ DE MOTUPE")], [False, True])
 
+# ── buscar la agencia en el formulario ───────────────────────────────
+class BuscadorFalso:
+    """El campo «Destino» de Shalom Pro. Filtra como el de verdad (su
+    vue-multiselect, leído el 2026-12-30): minúsculas y letra por letra, sin
+    perdonar tildes. Con "huarochiri" no sale "AV. HUAROCHIRÍ"."""
+
+    def __init__(self, *opciones):
+        self.todas, self.texto, self.elegido, self.tecleado = opciones, "", 0, []
+        self.keyboard = self
+
+    # la página, la caja y sus opciones son el mismo objeto
+    def locator(self, *a, **k):
+        return self
+
+    filter = locator
+
+    @property
+    def first(self):
+        return self
+
+    def click(self):
+        pass
+
+    def type(self, texto, delay=0):
+        self.texto = texto
+        self.tecleado.append(texto)
+
+    def press(self, tecla):
+        self.texto = ""
+
+    def wait_for_timeout(self, ms):
+        pass
+
+    def _salen(self):
+        return [o for o in self.todas if self.texto.lower().strip() in o[1].lower()]
+
+    def all_inner_texts(self):
+        return [o[1] for o in self._salen()] or ["Elige otro lugar."]
+
+    def nth(self, i):
+        opcion = self._salen()[i]
+
+        class Opcion:
+            click = staticmethod(lambda: setattr(self, "elegido", opcion[0]))
+        return Opcion
+
+    def evaluate(self, js, clave=None):
+        return {"destino": self.elegido}
+
+
+SHALOM_TIENE = [(454, "LIMA / LIMA / SANTA ANITA / AV. HUAROCHIRÍ"), (495, "LIMA / LIMA / SANTA ANITA / AV  SANTA ROSA - STA ANITA"),
+                (674, "TACNA / TACNA / CORONEL GREGORIO ALBARRACIN LANCHIPA / VIÑANIS"), (594, "LORETO / MAYNAS / IQUITOS / AV JOSE A. QUIÑONES"),
+                (677, "AREQUIPA / AREQUIPA / AREQUIPA / MALL LAMBRAMANI - AEREO"), (67, "AREQUIPA / AREQUIPA / AREQUIPA / MALL LAMBRAMANI"),
+                (11, "ICA / ICA / ICA / AV LIMA"), (12, "AREQUIPA / AREQUIPA / SOCABAYA / AV LIMA")]
+
+
+def buscar_agencia(nombre, ter_id):
+    pagina = BuscadorFalso(*SHALOM_TIENE)
+    try:
+        spr._elegir_agencia(pagina, "Destino", nombre, ter_id)
+        return pagina.elegido, pagina.tecleado
+    except spr.NoSeEnvio as e:
+        return str(e), pagina.tecleado
+
+
+check("agencia con tilde: la de Santa Anita se encuentra (falló el 2026-12-30)",
+      buscar_agencia("AV. HUAROCHIRÍ", 454), (454, ["huarochir"]))
+check("agencia con eñe", [buscar_agencia("VIÑANIS", 674)[0], buscar_agencia("AV JOSE A. QUIÑONES", 594)[0]], [674, 594])
+check("sin tildes se teclea la palabra más larga, como siempre",
+      [spr.trozo_para_buscar(n) for n in ("MALL LAMBRAMANI", "PARCONA", "AV  SANTA ROSA - STA ANITA", "")],
+      ["lambramani", "parcona", "santa", ""])
+check("si el panel la tiene sin tilde y Shalom con tilde, sale en la lista entera",
+      buscar_agencia("AV. HUAROCHIRI", 454), (454, ["huarochiri", ""]))
+check("la aérea no pasa por la terrestre", buscar_agencia("MALL LAMBRAMANI", 67)[0], 67)
+check("mismo nombre en dos ciudades: decide el id", buscar_agencia("AV LIMA", 12)[0], 12)
+check("una que no existe: lo dice, y solo después de mirar la lista entera",
+      buscar_agencia("AV INVENTADA", 999),
+      ("No encontré en Shalom la agencia de destino «AV INVENTADA» con id 999 (coincidencias por nombre: 0).", ["inventada", ""]))
+check("el nombre sí, pero con otro id: no se elige ninguna",
+      buscar_agencia("VIÑANIS", 675),
+      ("No encontré en Shalom la agencia de destino «VIÑANIS» con id 675 (coincidencias por nombre: 1).", ["anis", "anis"]))
+
 # ── memoria corta ────────────────────────────────────────────────────
 state, ctx, tg, api = mundo([], fecha="2026-11-20")
 state["envios"] = {"viejo0000000": {"estado": "ok", "fecha": "2026-11-12"}, "nuevo0000000": {"estado": "ok", "fecha": "2026-11-15"}}

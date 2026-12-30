@@ -167,6 +167,18 @@ def nombre_de_opcion(texto):
     return " / ".join((texto or "").strip().split(" / ")[3:])
 
 
+def trozo_para_buscar(nombre):
+    """'AV. HUAROCHIRÍ' -> 'huarochir': lo que se teclea en el buscador.
+
+    El buscador de Shalom no perdona tildes: compara letra por letra, y con
+    "huarochiri" no sale "AV. HUAROCHIRÍ" (así falló un envío a Santa Anita
+    el 2026-12-30; le pasaba a 8 agencias). Por eso se teclea el trozo más
+    largo que no tenga tildes, eñes ni signos.
+    """
+    trozos = re.findall(r"[a-z0-9]+", (nombre or "").lower())
+    return max(trozos, key=len, default="")
+
+
 def separar_nombre(nombre):
     """'Juan Carlos Quispe Mamani' -> ('Juan Carlos', 'Quispe', 'Mamani').
 
@@ -317,25 +329,28 @@ def _elegir_agencia(page, cual, nombre, ter_id):
     """
     clave_estado = "origen" if cual == "Origen" else "destino"
     caja = page.locator(".multiselect").filter(has=page.locator(f"input[placeholder='{cual}']")).first
-    palabras = [p for p in _norm(nombre).split() if len(p) > 2] or _norm(nombre).split()
-    buscar = max(palabras, key=len)
     candidatas_vistas = 0
-    for intento in range(4):
-        caja.click()
-        page.keyboard.type(buscar, delay=40)
-        page.wait_for_timeout(1200)
-        opciones = caja.locator(".multiselect__option").filter(visible=True)
-        exactas = [i for i in range(opciones.count())
-                   if _norm(nombre_de_opcion(opciones.nth(i).inner_text())) == _norm(nombre)]
-        candidatas_vistas = len(exactas)
-        if intento >= len(exactas):
-            page.keyboard.press("Escape")
-            break
-        opciones.nth(exactas[intento]).click()
-        page.wait_for_timeout(800)
-        elegido = estado(page).get(clave_estado)
-        if not ter_id or elegido == ter_id:
-            return
+    # Primero con un trozo del nombre. Si así no sale ninguna, sin teclear
+    # nada: antes de decir "no la encontré" se mira la lista entera.
+    for buscar in (trozo_para_buscar(nombre), ""):
+        for intento in range(4):
+            caja.click()
+            page.keyboard.type(buscar, delay=40)
+            page.wait_for_timeout(1200)
+            opciones = caja.locator(".multiselect__option").filter(visible=True)
+            exactas = [i for i, texto in enumerate(opciones.all_inner_texts())
+                       if _norm(nombre_de_opcion(texto)) == _norm(nombre)]
+            candidatas_vistas = len(exactas)
+            if intento >= len(exactas):
+                page.keyboard.press("Escape")
+                break
+            opciones.nth(exactas[intento]).click()
+            page.wait_for_timeout(800)
+            elegido = estado(page).get(clave_estado)
+            if not ter_id or elegido == ter_id:
+                return
+        if candidatas_vistas:
+            break       # con ese nombre sí hay, pero ninguna es la del id
     raise NoSeEnvio(f"No encontré en Shalom la agencia de {cual.lower()} «{nombre}»"
                     + (f" con id {ter_id}" if ter_id else "")
                     + f" (coincidencias por nombre: {candidatas_vistas}).")
