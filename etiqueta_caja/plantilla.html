@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Etiqueta de caja Power-Cookie</title>
+<!-- Diseño aprobado por Aldahir el 2026-12-30. La llena etiqueta.py: lo que va entre dos guiones bajos es un hueco. -->
+<style>
+@font-face { font-family: Anton; src: url(__FUENTE_ANTON__) format("woff2"); }
+@font-face { font-family: Archivo; src: url(__FUENTE_ARCHIVO__) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Space Mono"; src: url(__FUENTE_MONO__) format("woff2"); font-weight: 700; }
+:root { --rojo: #E10600; --tinta: #141414; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { background: #fff; color: var(--tinta); font-family: Archivo, Arial, sans-serif; }
+@page { size: A4 portrait; margin: 0; }
+/* Doblez a 182 mm: 18,2 cm para la tapa y 11,5 cm para el costado (la caja S mide 12 de alto).
+   8 mm libres en los bordes: la impresora no llega al filo y así no hay que recortar. */
+.hoja { position: relative; width: 210mm; height: 297mm; overflow: hidden; background: #fff; }
+.panel { position: absolute; left: 8mm; width: 194mm; border: 1.2mm solid var(--tinta); display: flex; flex-direction: column; }
+.tapa { top: 8mm; height: 169mm; }
+.costado { top: 187mm; height: 102mm; }
+
+.et { font-family: "Space Mono", monospace; font-weight: 700; font-size: 11pt; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; }
+.ajusta { font-family: Anton, Impact, sans-serif; text-transform: uppercase; line-height: 1.16; letter-spacing: .008em; text-wrap: balance; overflow-wrap: break-word; display: flex; align-items: center; }
+.num { font-family: "Space Mono", monospace; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
+.datos { display: flex; }
+.cab { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 6mm; border-bottom: 1.2mm solid var(--tinta); }
+.cab .et { text-align: right; line-height: 1.4; }
+.marca { display: flex; align-items: center; gap: 3mm; }
+.emblema { color: var(--rojo); aspect-ratio: 891.4 / 972.8; }
+.wordmark { color: var(--tinta); aspect-ratio: 1652 / 317; }
+.bloque { padding: 4mm 6mm 0; }
+.destino { flex: none; border-bottom: .6mm solid var(--tinta); }
+.recoge { flex: 1; min-height: 0; }
+.icono { background: var(--rojo); display: flex; align-items: center; justify-content: center; flex: none; }
+
+.tapa .cab { height: 24mm; } .tapa .emblema { height: 17mm; } .tapa .wordmark { height: 10.4mm; }
+.tapa .destino { height: 57mm; } .tapa .agencia { height: 27mm; margin-top: .6mm; } .tapa .lugar { height: 18mm; }
+.tapa .nombre { height: 26mm; margin-top: 1mm; } .tapa .datos { gap: 12mm; margin-top: 1.4mm; } .tapa .num { font-size: 36pt; }
+.fragil { height: 25mm; flex: none; background: var(--tinta); color: #fff; display: flex; align-items: center; gap: 6mm; padding-right: 6mm; }
+.fragil .icono { align-self: stretch; width: 30mm; } .fragil .icono svg { height: 18mm; }
+.fragil b { font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 47pt; line-height: 1; letter-spacing: .03em; position: relative; top: 1.1mm; }
+.fragil p { font-weight: 750; font-size: 16pt; line-height: 1.24; margin-left: auto; text-align: right; }
+
+.costado { flex-direction: row; }
+.costado .info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.costado .et { font-size: 9pt; }
+.costado .cab { height: 15mm; padding: 0 5mm; } .costado .emblema { height: 10.4mm; } .costado .wordmark { height: 6.6mm; }
+.costado .bloque { padding: 2.6mm 5mm 0; }
+.costado .destino { height: 38.4mm; } .costado .agencia { height: 18.4mm; } .costado .lugar { height: 12mm; }
+.costado .nombre { height: 18.4mm; margin-top: .8mm; } .costado .datos { gap: 9mm; margin-top: .8mm; } .costado .num { font-size: 27pt; }
+.arriba { width: 38mm; flex: none; background: var(--tinta); color: #fff; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.arriba .icono { width: 100%; height: 31mm; } .arriba .icono svg { height: 22mm; }
+.arriba b { font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 31pt; line-height: 1; letter-spacing: .03em; margin-top: 5.4mm; }
+.arriba .flechas { height: 25mm; margin-top: 4.4mm; }
+.arriba p { font-weight: 750; font-size: 14pt; line-height: 1.15; margin-top: 3.4mm; }
+
+/* Sin distrito ni departamento, la agencia ocupa todo el espacio. */
+.solo .lugar { display: none; } .tapa .solo .agencia { height: 45mm; } .costado .solo .agencia { height: 30.4mm; }
+/* Sin nombre queda una raya para escribirlo a mano. */
+.nombre span:empty { align-self: flex-end; width: 100%; border-bottom: .5mm solid var(--tinta); }
+
+.doblez { position: absolute; left: 0; right: 0; top: 177mm; height: 10mm; display: flex; align-items: center; justify-content: center; gap: 3mm; font-size: 8pt; font-weight: 600; color: #55524C; }
+.doblez::before, .doblez::after { content: ""; flex: 1; border-top: .3mm dashed #77736A; }
+.doblez::before { margin-left: 8mm; } .doblez::after { margin-right: 8mm; }
+</style>
+</head>
+<body>
+__MARCA__
+<svg style="display:none" aria-hidden="true">
+  <symbol id="copa" viewBox="0 0 47 67"><g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 4h31l-2 19c-1 9-6 14-13.500 14S11 32 10 23Z" fill="#fff"/><path d="M23.500 38v23M10 63h27"/><path d="M26 3l-6 10 8 5-6 11" stroke="#E10600" stroke-width="3.400"/></g></symbol>
+  <symbol id="flechas" viewBox="0 0 80 74"><path fill="#fff" d="M19 0 38 25H26V60H12V25H0ZM61 0 80 25H68V60H54V25H42ZM0 67H80V74H0Z"/></symbol>
+</svg>
+<section class="hoja">
+  <article class="panel tapa">
+    <header class="cab">
+      <div class="marca"><svg class="emblema" viewBox="0 0 891.4 972.8"><use href="#emblema" width="891.4" height="972.8"/></svg><svg class="wordmark" viewBox="0 0 1652 317" role="img" aria-label="Power-Cookie"><use href="#wordmark" width="1652" height="317"/></svg></div>
+      <div class="et">Envío por Shalom<br>Sale de Parcona, Ica</div>
+    </header>
+    <section class="bloque destino __SOLO_AGENCIA__">
+      <div class="et">Agencia de destino</div>
+      <div class="ajusta agencia" data-max="70" data-min="24"><span>__AGENCIA__</span></div>
+      <div class="ajusta lugar" data-max="43" data-min="18"><span>__LUGAR__</span></div>
+    </section>
+    <section class="bloque recoge">
+      <div class="et">Recoge</div>
+      <div class="ajusta nombre" data-max="60" data-min="22"><span>__NOMBRE__</span></div>
+      <div class="datos"><div><div class="et">__TIPO_DOC__</div><div class="num">__DOC__</div></div><div><div class="et">Celular</div><div class="num">__CELULAR__</div></div></div>
+    </section>
+    <footer class="fragil"><div class="icono"><svg viewBox="0 0 47 67"><use href="#copa"/></svg></div><b>FRÁGIL</b><p>Este lado va arriba.<br>No poner peso encima.</p></footer>
+  </article>
+
+  <div class="doblez">Dobla aquí, por el borde de la caja</div>
+
+  <article class="panel costado">
+    <div class="info">
+      <header class="cab">
+        <div class="marca"><svg class="emblema" viewBox="0 0 891.4 972.8"><use href="#emblema" width="891.4" height="972.8"/></svg><svg class="wordmark" viewBox="0 0 1652 317"><use href="#wordmark" width="1652" height="317"/></svg></div>
+        <div class="et">Envío por Shalom</div>
+      </header>
+      <section class="bloque destino __SOLO_AGENCIA__">
+        <div class="et">Agencia de destino</div>
+        <div class="ajusta agencia" data-max="46" data-min="16"><span>__AGENCIA__</span></div>
+        <div class="ajusta lugar" data-max="28" data-min="13"><span>__LUGAR__</span></div>
+      </section>
+      <section class="bloque recoge">
+        <div class="et">Recoge</div>
+        <div class="ajusta nombre" data-max="42" data-min="15"><span>__NOMBRE__</span></div>
+        <div class="datos"><div><div class="et">__TIPO_DOC__</div><div class="num">__DOC__</div></div><div><div class="et">Celular</div><div class="num">__CELULAR__</div></div></div>
+      </section>
+    </div>
+    <aside class="arriba"><div class="icono"><svg viewBox="0 0 47 67"><use href="#copa"/></svg></div><b>FRÁGIL</b><svg class="flechas" viewBox="0 0 80 74"><use href="#flechas"/></svg><p>Este lado<br>arriba</p></aside>
+  </article>
+</section>
+<script>
+/* Cada texto va lo más grande que entra en su espacio, en una o dos líneas.
+   Si ni al mínimo entra, se avisa en vez de imprimirlo cortado. */
+window.listo = document.fonts.ready.then(() => {
+  const informe = { desborde: [] };
+  for (const panel of document.querySelectorAll('.panel')) {
+    const np = panel.classList[1], q = s => panel.querySelector(s), r = x => x.getBoundingClientRect();
+    for (const caja of panel.querySelectorAll('.ajusta')) {
+      const t = caja.firstElementChild, min = +caja.dataset.min; let pt = +caja.dataset.max;
+      const entra = () => r(t).width <= r(caja).width + .5 && r(t).height <= r(caja).height + .5 && t.scrollWidth <= caja.clientWidth + 1;
+      caja.style.fontSize = pt + 'pt';
+      while (!entra() && pt > min) { pt -= .5; caja.style.fontSize = pt + 'pt'; }
+      informe[np + '.' + caja.classList[1]] = pt; if (!entra()) informe.desborde.push(np + '.' + caja.classList[1]);
+    }
+    const datos = q('.datos'), borde = parseFloat(getComputedStyle(panel).borderBottomWidth), fin = np === 'tapa' ? '.fragil' : '.arriba p';
+    if (r(datos).bottom > r(q('.recoge')).bottom + .5) informe.desborde.push(np + '.datos-alto');
+    if (r(datos.lastElementChild).right > r(datos).right + .5) informe.desborde.push(np + '.datos-ancho');
+    if (r(q(fin)).bottom > r(panel).bottom - borde + .5) informe.desborde.push(np + fin);
+  }
+  informe.fuentes = ['Anton', 'Archivo', 'Space Mono'].every(f => [...document.fonts].some(x => x.family.replace(/"/g, '') === f && x.status === 'loaded'));
+  return informe;
+});
+</script>
+</body>
+</html>

@@ -463,6 +463,7 @@ def registrar_envios_del_dia(pro, orders, state):
         envios_shalom.revisar_atascados(state, ctx)
         propuestos = envios_shalom.proponer(state, ctx)
         envios_shalom.crear_confirmados(pro, state, ctx, orders)
+        envios_shalom.mandar_etiquetas_pedidas(state, ctx)
         if propuestos:
             esperar_ok(pro, orders, state, ctx)
     except Exception as err:
@@ -483,6 +484,7 @@ def esperar_ok(pro, orders, state, ctx):
     while time.time() < limite and envios_shalom.hay_por_confirmar(state, ctx):
         procesar_comandos(orders, state, espera=25)
         envios_shalom.crear_confirmados(pro, state, ctx, orders)
+        envios_shalom.mandar_etiquetas_pedidas(state, ctx)
 
 
 HORAS_ENTRE_RENOVACIONES = 12

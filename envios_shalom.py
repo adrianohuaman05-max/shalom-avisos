@@ -13,8 +13,8 @@ El flujo, de punta a punta:
        ✅ Registrar ahora   para lo que sale hoy (a las 4 o 6 de la tarde)
        ⏰ Mañana 8:00        queda aprobado y se registra solo a las 8:00
   3. Solo con uno de esos dos toques se crea la orden en pro.shalom.pe. Al
-     terminar llega el número de orden, el código, la clave y el mensaje
-     para el cliente.
+     terminar llega el número de orden, el código, la clave y la etiqueta
+     para pegar en la caja (etiqueta.py), en PDF.
   4. Después el seguimiento de siempre (revisar.py) avisa cuando llega.
 
 Nunca dos veces el mismo pedido: antes de tocar Shalom se pide permiso al
@@ -28,10 +28,12 @@ PRIVACIDAD: state.json va al repo público. Aquí solo se guarda el id opaco
 del envío (un hash; no lleva el nombre), su estado, la caja elegida y el id
 del mensaje de Telegram. Nombre, DNI y celular se piden al registro en el
 momento, viajan a Telegram y no se escriben nunca a disco ni a los logs.
+De la etiqueta solo queda cómo le fue ('ok', 'falla' o 'pedida').
 """
 import datetime as dt
 import html
 
+import etiqueta as etiqueta_real
 import registro_api as api_registro
 import telegram_bot as tg_real
 
@@ -58,9 +60,10 @@ NOMBRE_CAJA = {"sobre": "Sobre", "xxs": "XXS", "xs": "XS", "s": "S", "m": "M", "
 class Contexto:
     """Lo que el flujo necesita del mundo. En las pruebas se cambia por falsos."""
 
-    def __init__(self, api=None, tg=None, ahora=None):
+    def __init__(self, api=None, tg=None, ahora=None, etiqueta=None):
         self.api = api or api_registro
         self.tg = tg or tg_real
+        self.etiqueta = etiqueta or etiqueta_real
         self._ahora = ahora
 
     def ahora(self):
@@ -204,6 +207,10 @@ def teclado_reintentar(id_envio):
     return [[{"text": "🔁 No está en Shalom: crearlo", "callback_data": f"env:re:{id_envio}"}]]
 
 
+def teclado_etiqueta(id_envio):
+    return [[{"text": "🏷️ Mándame la etiqueta", "callback_data": f"env:et:{id_envio}"}]]
+
+
 def texto_falta(e, ctx):
     lineas = [f"⚠️ <b>No puedo registrar solo el envío de {_e(e['cliente'])}</b> "
               f"(sale {cuando_sale(e, ctx)} por Shalom)", ""]
@@ -339,6 +346,14 @@ def atender_boton(cb, state, ctx):
         local["forzar"] = True
         ctx.tg.edit_buttons(local.get("msg_incierto"), [])
         responder("Lo creo de nuevo…")
+    elif accion == "et":
+        if estado != "ok" or local.get("etiqueta") == "ok":
+            explicar("Esa etiqueta ya te la mandé: está más arriba en este chat."
+                     if estado == "ok" else _por_que_no(local))
+            return True
+        local["etiqueta"] = "pedida"
+        ctx.tg.edit_buttons(local.pop("msg_etiqueta", None), [])
+        responder("Te la mando en seguida…")
     else:
         explicar("No entendí ese botón.")
     return True
@@ -436,8 +451,13 @@ def crear_confirmados(pro, state, ctx, orders=None):
             local["estado"] = "ok" if reg.get("estado") == "ok" else (reg.get("estado") or "incierto")
             if reg.get("estado") == "ok":
                 local["orden"] = reg.get("orden", "")
-                ctx.tg.send_message(f"ℹ️ El envío de {_e(e['cliente'])} ya estaba registrado: "
-                                    f"orden <b>{_e(reg.get('orden'))}</b>. No creé otro.")
+                # Si la corrida que lo creó se cortó, la etiqueta pudo salir o
+                # no. No se manda sola (sería la segunda): queda el botón.
+                local["msg_etiqueta"] = ctx.tg.send_buttons(
+                    f"ℹ️ El envío de {_e(e['cliente'])} ya estaba registrado: "
+                    f"orden <b>{_e(reg.get('orden'))}</b>. No creé otro.\n\n"
+                    "Si no te llegó la etiqueta de la caja, pídela aquí.",
+                    teclado_etiqueta(id_envio))
             else:
                 ctx.tg.send_message(f"ℹ️ El envío de {_e(e['cliente'])} ya se está registrando "
                                     "por otro lado. No creé otro.")
@@ -487,7 +507,72 @@ def crear_confirmados(pro, state, ctx, orders=None):
             _apuntar_en_seguimiento(orders, res, fecha)
         hechos += 1
         print(f"[envío {id_envio}] registrado: orden {res.get('orden')}.")
+        # Al final, con la orden ya creada y anotada: si la etiqueta falla, el
+        # registro no se entera.
+        mandar_etiqueta(id_envio, local, e, ctx)
     return hechos
+
+
+# ── 4 · la etiqueta de la caja ────────────────────────────────────────
+
+def mandar_etiqueta(id_envio, local, e, ctx):
+    """Arma el PDF y lo manda al chat, UNA vez por envío.
+
+    Solo para envíos ya registrados. Si falla (o Telegram no contestó y no se
+    sabe si llegó) no se reintenta solo: queda un botón para pedirla."""
+    if local.get("estado") != "ok" or local.get("etiqueta") == "ok":
+        return False
+    orden = str(local.get("orden") or "")
+    r = None
+    try:
+        r = ctx.tg.send_document(ctx.etiqueta.pdf(e), f"etiqueta-{orden or id_envio}.pdf",
+                                 caption=texto_etiqueta(e, orden, local.get("caja")))
+        motivo = "Telegram no la aceptó" if r else "Telegram no contestó: puede que sí te haya llegado"
+    except Exception as err:
+        motivo = str(err) if isinstance(err, etiqueta_real.ErrorEtiqueta) else "no la pude armar"
+        print(f"[envío {id_envio}] sin etiqueta: {type(err).__name__}.")
+    if isinstance(r, dict) and r.get("ok"):
+        local["etiqueta"] = "ok"
+        print(f"[envío {id_envio}] etiqueta enviada.")
+        return True
+    local["etiqueta"] = "falla"
+    local["msg_etiqueta"] = ctx.tg.send_buttons(
+        f"⚠️ <b>No pude mandarte la etiqueta de {_e(e.get('cliente'))}</b>\n\n"
+        f"Motivo: {_e(motivo)}.\n\nEl envío SÍ quedó registrado en Shalom"
+        + (f" (orden {_e(orden)})" if orden else "") + ". Si la quieres, tócalo y la intento otra vez.",
+        teclado_etiqueta(id_envio))
+    return False
+
+
+def texto_etiqueta(e, orden, caja):
+    datos = etiqueta_real.datos_de(e)
+    lineas = [f"🏷️ <b>Etiqueta para la caja</b> · {_e(e.get('cliente'))}"
+              + (f" · orden {_e(orden)}" if orden else ""), ""]
+    if caja in ("sobre", "xxs", "xs"):
+        lineas.append(f"Es {NOMBRE_CAJA[caja]} y la hoja entera no entra: corta por la línea punteada, "
+                      "pega la parte de abajo y dobla lo que sobre.")
+    else:
+        lineas.append("Imprímela en A4, dóblala por la línea punteada y pégala sobre el borde de la caja: "
+                      "la parte grande en la tapa y la otra en el costado.")
+    if not datos["nombre"]:
+        lineas.append("⚠️ No tengo el nombre de quien recoge: escríbelo a mano en la raya.")
+    if not datos["lugar"]:
+        lineas.append("⚠️ No tengo el distrito: sale solo el nombre de la agencia.")
+    return "\n".join(lineas)
+
+
+def mandar_etiquetas_pedidas(state, ctx):
+    """Las que Aldahir pidió con 🏷️. Los datos se vuelven a pedir al registro."""
+    for id_envio, local in memoria(state).items():
+        if local.get("etiqueta") != "pedida":
+            continue
+        e = next((x for x in ctx.api.envios(local.get("fecha") or hoy(ctx)) if x["id"] == id_envio), None)
+        if e:
+            mandar_etiqueta(id_envio, local, e, ctx)
+        else:
+            local["etiqueta"] = "falla"
+            ctx.tg.send_message("⚠️ No puedo armar esa etiqueta: el pedido ya no está en el registro "
+                                "(¿se borró o cambió de fecha?).")
 
 
 def datos_para_shalom(e, caja):

@@ -33,7 +33,7 @@ def get_updates(offset=0, timeout=0):
 
 
 def send_document(contenido, nombre, caption="", chat_id=None):
-    """Manda un archivo en memoria (el ticket PDF) al chat privado."""
+    """Manda un archivo en memoria (el ticket o la etiqueta, en PDF) al chat privado."""
     chat_id = chat_id or CHAT_ID
     if not TOKEN or not chat_id or not contenido:
         return None
@@ -46,7 +46,8 @@ def send_document(contenido, nombre, caption="", chat_id=None):
         )
         return r.json()
     except Exception as e:
-        print("Error send_document:", e)
+        # Solo el tipo: el detalle de requests trae la URL, y en ella va el token.
+        print("Error send_document:", type(e).__name__)
         return None
 
 

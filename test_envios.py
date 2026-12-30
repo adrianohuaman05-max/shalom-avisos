@@ -51,8 +51,24 @@ class TgFalso:
         self.respuestas.append(text)
         return {"ok": not getattr(self, "toque_viejo", False)}
 
-    def send_document(self, *a, **k):
-        self.docs.append(a)
+    respuesta_doc = {"ok": True}
+
+    def send_document(self, contenido, nombre, caption="", **k):
+        self.docs.append((contenido, nombre, caption))
+        return self.respuesta_doc
+
+
+class EtiquetaFalsa:
+    """etiqueta.py sin navegador: apunta para qué envío se pidió."""
+
+    def __init__(self, falla=None):
+        self.pedidas, self.falla = [], falla
+
+    def pdf(self, e):
+        self.pedidas.append(e["id"])
+        if self.falla:
+            raise self.falla
+        return b"%PDF-etiqueta"
 
 
 class ApiFalsa:
@@ -130,7 +146,7 @@ def reloj(hora, fecha="2026-11-12"):
 
 def mundo(envios, hora=8, fecha="2026-11-12"):
     tg, api = TgFalso(), ApiFalsa(envios)
-    return {}, es.Contexto(api=api, tg=tg, ahora=reloj(hora, fecha)), tg, api
+    return {}, es.Contexto(api=api, tg=tg, ahora=reloj(hora, fecha), etiqueta=EtiquetaFalsa()), tg, api
 
 
 def toque(data, chat="111"):
@@ -230,7 +246,8 @@ check("el aviso trae orden, código, clave y flete",
       all(x in aviso for x in ("90000001", "AB11", "Clave: <b>4821</b>", "Flete: S/18.00")), True)
 check("pero no el mensaje ni el link al cliente (van al dejarlo en la agencia)",
       ["wa.me/" in aviso, "Mensaje:" in aviso], [False, False])
-check("el ticket no va al crear (aún no existe: el paquete no se dejó)", len(tg.docs), 0)
+check("el ticket no va al crear (aún no existe: el paquete no se dejó); solo la etiqueta",
+      [d[1] for d in tg.docs], ["etiqueta-90000001.pdf"])
 check("y avisa que el ticket llega al dejarlo en la agencia", "te aviso de nuevo, con el ticket" in aviso, True)
 check("la orden entra al seguimiento ya avisada (no se repite el 'pedido registrado')",
       (orders[0]["orden"], orders[0]["registro_avisado"], orders[0]["fecha_envio"]), ("90000001", True, "12-11-2026"))
@@ -253,6 +270,90 @@ state2["envios"]["a1b2c3d4e5f6"] = {"estado": "confirmado", "fecha": "2026-11-12
 pro2 = ProFalso()
 es.crear_confirmados(pro2, state2, ctx2, [])
 check("aunque la memoria diga confirmado, si el registro ya tiene ok no se crea", len(pro2.creados), 0)
+
+# ── la etiqueta de la caja ───────────────────────────────────────────
+
+ID = "a1b2c3d4e5f6"
+
+
+def registrado(etiqueta=None, pro=None, respuesta={"ok": True}, **cambios):
+    """Un envío con ✅ que pasó por crear_confirmados."""
+    state, ctx, tg, api = mundo([envio(**cambios)])
+    ctx.etiqueta = etiqueta or EtiquetaFalsa()
+    tg.respuesta_doc = respuesta
+    es.proponer(state, ctx)
+    es.atender_boton(toque(f"env:ok:{ID}"), state, ctx)
+    antes = len(ctx.etiqueta.pedidas) + len(tg.docs)
+    es.crear_confirmados(pro or ProFalso(), state, ctx, [])
+    return state, ctx, tg, api, antes
+
+
+state, ctx, tg, api, antes = registrado()
+check("antes de registrar no se arma ni se manda etiqueta", antes, 0)
+check("registrado: una etiqueta, y queda anotada", (len(tg.docs), state["envios"][ID]["etiqueta"]), (1, "ok"))
+check("el texto dice de quién es y cómo se pega",
+      ["Cliente Prueba" in tg.docs[0][2], "90000001" in tg.docs[0][2], "dóblala" in tg.docs[0][2]], [True] * 3)
+check("la clave de recojo no va con la etiqueta", "4821" in tg.docs[0][1] + tg.docs[0][2], False)
+es.crear_confirmados(ProFalso(), state, ctx, [])
+es.mandar_etiquetas_pedidas(state, ctx)
+es.mandar_etiqueta(ID, state["envios"][ID], envio(), ctx)
+es.atender_boton(toque(f"env:et:{ID}"), state, ctx)
+es.mandar_etiquetas_pedidas(state, ctx)
+check("no sale dos veces: ni en otra pasada ni con un botón viejo", len(tg.docs), 1)
+check("y el botón viejo lo explica", "ya te la mandé" in tg.respuestas[-1], True)
+check("state.json sigue sin datos personales",
+      any(x in json.dumps(state, ensure_ascii=False) for x in ("Cliente", "Persona", "00000000", "900000000", "4821", "LAMBRAMANI")), False)
+
+for nombre, falla in (("falló antes de crear", ErrorAntes("x")), ("incierto", TimeoutError("x"))):
+    state, ctx, tg, api, _ = registrado(pro=ProFalso(falla=falla))
+    es.atender_boton(toque(f"env:et:{ID}"), state, ctx)
+    es.mandar_etiquetas_pedidas(state, ctx)
+    check(f"{nombre}: sin registro confirmado no hay etiqueta, ni pidiéndola", (len(tg.docs), ctx.etiqueta.pedidas), (0, []))
+
+secreto = "Persona Inventada 00000000"
+for nombre, k in (("no se pudo armar", {"etiqueta": EtiquetaFalsa(falla=RuntimeError(secreto))}),
+                  ("Telegram la rechazó", {"respuesta": {"ok": False}}),
+                  ("Telegram no contestó", {"respuesta": None})):
+    import contextlib
+    import io
+    log = io.StringIO()
+    with contextlib.redirect_stdout(log):
+        state, ctx, tg, api, _ = registrado(**k)
+    local = state["envios"][ID]
+    check(f"{nombre}: el envío sigue registrado", (local["estado"], api.registros[ID]["estado"], local["etiqueta"]), ("ok", "ok", "falla"))
+    check(f"{nombre}: avisa, con botón para pedirla", (tg.botones[-1][2][0][0]["callback_data"], "SÍ quedó registrado" in tg.botones[-1][1]), (f"env:et:{ID}", True))
+    check(f"{nombre}: ni el aviso ni el log cuentan datos de la persona",
+          [x in log.getvalue() + tg.botones[-1][1] for x in ("Persona", "00000000", "900000000", "4821")], [False] * 4)
+    n = len(tg.docs)
+    es.crear_confirmados(ProFalso(), state, ctx, [])
+    es.mandar_etiquetas_pedidas(state, ctx)
+    check(f"{nombre}: no se reintenta sola", len(tg.docs), n)
+    ctx.etiqueta, tg.respuesta_doc = EtiquetaFalsa(), {"ok": True}
+    es.atender_boton(toque(f"env:et:{ID}", chat="999"), state, ctx)
+    check(f"{nombre}: el botón desde otro chat no vale", local["etiqueta"], "falla")
+    es.atender_boton(toque(f"env:et:{ID}"), state, ctx)
+    es.mandar_etiquetas_pedidas(state, ctx)
+    es.mandar_etiquetas_pedidas(state, ctx)
+    check(f"{nombre}: con el botón sale, una vez", (len(tg.docs), local["etiqueta"], "msg_etiqueta" in local), (n + 1, "ok", False))
+
+# La corrida que lo creó se cortó sin guardar: no se sabe si la etiqueta salió.
+state, ctx, tg, api = mundo([envio()])
+api.registros[ID] = {"estado": "ok", "orden": "777"}
+state["envios"] = {ID: {"estado": "confirmado", "fecha": "2026-11-12", "caja": "l"}}
+pro = ProFalso()
+es.crear_confirmados(pro, state, ctx, [])
+check("ya estaba registrado: no se manda sola, se ofrece", (len(pro.creados), len(tg.docs), tg.botones[-1][2][0][0]["callback_data"]), (0, 0, f"env:et:{ID}"))
+es.atender_boton(toque(f"env:et:{ID}"), state, ctx)
+es.mandar_etiquetas_pedidas(state, ctx)
+check("y al pedirla sale con su orden", [d[1] for d in tg.docs], ["etiqueta-777.pdf"])
+state["envios"][ID]["etiqueta"] = "pedida"
+api._envios.clear()
+es.mandar_etiquetas_pedidas(state, ctx)
+check("pedida de un pedido que ya no existe: lo dice y no insiste", ("ya no está en el registro" in tg.mensajes[-1], state["envios"][ID]["etiqueta"]), (True, "falla"))
+
+check("caja XS: explica el corte", "corta por la línea" in es.texto_etiqueta(envio(), "1", "xs"), True)
+t = es.texto_etiqueta(envio(destino="MALL LAMBRAMANI", recibe={"nombre": "", "dni": "00000000", "cel": "900000000"}), "1", "l")
+check("sin nombre o sin distrito, avisa", ["escríbelo a mano" in t, "No tengo el distrito" in t], [True, True])
 
 # ── fallos ───────────────────────────────────────────────────────────
 
@@ -310,7 +411,7 @@ class Reloj:
 
 reloj_mov = Reloj(dt.datetime(2026, 11, 12, 18, 0, tzinfo=es.LIMA))
 tg, api = TgFalso(), ApiFalsa([envio(fecha="2026-11-13")])
-ctx = es.Contexto(api=api, tg=tg, ahora=reloj_mov)
+ctx = es.Contexto(api=api, tg=tg, ahora=reloj_mov, etiqueta=EtiquetaFalsa())
 state = {}
 es.proponer(state, ctx)
 es.atender_boton(toque("env:m:a1b2c3d4e5f6"), state, ctx)
@@ -326,7 +427,7 @@ check("una vez", es.crear_confirmados(pro, state, ctx, []), 0)
 
 reloj_mov.cuando = dt.datetime(2026, 11, 12, 18, 0, tzinfo=es.LIMA)
 tg, api = TgFalso(), ApiFalsa([envio(fecha="2026-11-13")])
-ctx = es.Contexto(api=api, tg=tg, ahora=reloj_mov)
+ctx = es.Contexto(api=api, tg=tg, ahora=reloj_mov, etiqueta=EtiquetaFalsa())
 state = {}
 es.proponer(state, ctx)
 es.atender_boton(toque("env:m:a1b2c3d4e5f6"), state, ctx)
@@ -335,7 +436,7 @@ pro = ProFalso()
 check("programado, se puede adelantar a ahora", (es.crear_confirmados(pro, state, ctx, []), len(pro.creados)), (1, 1))
 state = {}
 tg, api = TgFalso(), ApiFalsa([envio(fecha="2026-11-13")])
-ctx = es.Contexto(api=api, tg=tg, ahora=reloj_mov)
+ctx = es.Contexto(api=api, tg=tg, ahora=reloj_mov, etiqueta=EtiquetaFalsa())
 es.proponer(state, ctx)
 es.atender_boton(toque("env:m:a1b2c3d4e5f6"), state, ctx)
 es.atender_boton(toque("env:no:a1b2c3d4e5f6"), state, ctx)

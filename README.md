@@ -182,9 +182,12 @@ Pro** el día que salen, sin dictar nada:
    - **⏰ Mañana 8:00**: queda aprobado y se registra solo a las 8:00. Es lo
      que conviene para lo de mañana: Shalom da 24 h para dejar la caja.
 4. Solo con uno de esos toques el bot crea la orden y te responde con
-   **orden, código y clave**, el mensaje para el cliente listo para WhatsApp
-   y el ticket.
-5. El seguimiento de siempre avisa cuando llega.
+   **orden, código y clave**, y la **etiqueta para la caja** en PDF: una hoja
+   A4 que se dobla sobre el borde, sin cortes. Trae agencia, nombre, DNI y
+   celular; nunca la clave. Sale una sola vez por envío; si falla, llega un
+   botón 🏷️ para pedirla.
+5. Cuando dejas la caja en la agencia llega el ticket con el mensaje para el
+   cliente, y el seguimiento de siempre avisa cuando llega a destino.
 
 **Nunca registra dos veces**: antes de tocar Shalom pide permiso al registro
 del taller, que lo da una sola vez por pedido. Si algo se corta a la mitad,
