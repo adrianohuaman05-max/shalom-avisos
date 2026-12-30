@@ -561,7 +561,7 @@
     "cerrado": false,
     "demora_avisada": true,
     "registrado": "2026-09-05T02:32:04.084659+00:00",
-    "last_checked": "2026-12-30T15:00:55.854831+00:00"
+    "last_checked": "2026-12-30T15:31:00.939566+00:00"
   },
   {
     "orden": "94672142",
@@ -909,7 +909,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-09-24T16:31:25.947300+00:00",
-    "last_checked": "2026-12-30T15:00:55.854825+00:00"
+    "last_checked": "2026-12-30T15:31:00.939560+00:00"
   },
   {
     "orden": "97152392",
@@ -2205,7 +2205,7 @@
     "cerrado": false,
     "demora_avisada": false,
     "registrado": "2026-12-20T00:33:11.481322+00:00",
-    "last_checked": "2026-12-30T15:00:55.854802+00:00"
+    "last_checked": "2026-12-30T15:31:00.939538+00:00"
   },
   {
     "orden": "109141783",
@@ -2281,5 +2281,31 @@
     "demora_avisada": false,
     "registrado": "2026-12-28T21:12:31.380043+00:00",
     "last_checked": "2026-12-30T00:30:59.867418+00:00"
+  },
+  {
+    "orden": "110441755",
+    "codigo": "J7CC",
+    "estado": "En origen",
+    "fecha_envio": "29-12-2026",
+    "avisado": false,
+    "registro_avisado": true,
+    "en_portal": false,
+    "cerrado": false,
+    "demora_avisada": false,
+    "registrado": "2026-12-30T15:32:27.359840+00:00",
+    "last_checked": "2026-12-30T15:32:27.359840+00:00"
+  },
+  {
+    "orden": "110441869",
+    "codigo": "KKCT",
+    "estado": "En origen",
+    "fecha_envio": "30-12-2026",
+    "avisado": false,
+    "registro_avisado": true,
+    "en_portal": false,
+    "cerrado": false,
+    "demora_avisada": false,
+    "registrado": "2026-12-30T15:33:16.071052+00:00",
+    "last_checked": "2026-12-30T15:33:16.071052+00:00"
   }
 ]
